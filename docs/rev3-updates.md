@@ -6,11 +6,11 @@ Corrections and improvements to the Dec 2023 design. Changes to the existing amp
 
 ## 1. Must fix
 
-- [ ] **Restore HV clearances.** KiCad 7 renamed nets, so 39 of the 103 net-class rules matched nothing. The rules are now fixed, but **the board and Gerbers still have the fault until the zones are refilled**.
+- [ ] **Restore HV clearances.** KiCad 7 renamed nets, so 39 of the 103 net-class rules matched nothing. The rules are now fixed, and the board has been refilled in KiCad 10. **The Gerbers still have the fault until they are re-exported.**
   - [x] Put these in `VHV` (2.5 mm): `Net-(Q201-D)`, `Net-(D201-K)`, `Net-(D209-K)`, `Net-(Q201-S)`.
   - [x] Re-assign the 30 stale `LV` and 5 stale `Safety` rules too.
   - [ ] Name these nets with labels in the schematic, so renaming can't break the rules again.
-  - [ ] Refill zones. Confirm 2.5 mm from ground at D201, D202, TH201, C205, R201, R206, R208 and Q201. A test refill on a scratch copy gave 2.5 mm on all four nets.
+  - [x] Refill zones. Confirmed 2.5 mm from ground at D201, D202, TH201, C205, R201, R206, R208 and Q201.
 - [ ] **Heatsink pads to ground:** 0.25 mm in Dec 2023, 0.51 mm in Jan 2022. Increase to 2.5 mm, at least on HS201.
 - [ ] **Keep the Dec 2023 ground loop breaker fix** (R101 in parallel with C101).
 
@@ -68,7 +68,7 @@ In order of expected benefit:
 
 ## 4. Release checks
 
-- [ ] DRC: review every remaining clearance error. With the corrected rules there are 60, of which 15 are ground-plane clearances that a zone refill clears. Of the other 45, 8 are heater to screen pin, 28 are between adjacent transistor pins, and 9 are around Q201's pins.
+- [ ] DRC: review every remaining clearance error. After the refill there are 45, none involving the ground plane: 8 are heater to screen pin, 28 are between adjacent transistor pins, and 9 are around Q201's pins.
 - [ ] Q201's pins are 0.63 mm apart by package. Consider wider-spread leads or slots.
 - [ ] Set "rev 3" and the date in the title blocks and on the silkscreen. Both earlier versions say rev 1.
 - [ ] Re-export Gerbers, drill files, zip and schematic PDF.
