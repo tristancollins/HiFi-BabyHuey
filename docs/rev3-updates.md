@@ -1,0 +1,77 @@
+# Design updates: Dec 2023 to rev 3
+
+Corrections and improvements to the Dec 2023 design. Changes to the existing amp are in [build-alterations.md](build-alterations.md).
+
+> **Do not order boards from the Dec 2023 Gerbers.** About 430 V is only 0.51 mm from ground.
+
+## 1. Must fix
+
+- [ ] **Restore HV clearances.** KiCad 7 renamed nets, so 39 of the 103 net-class rules match nothing.
+  - [ ] Put these in `VHV` (2.5 mm): `Net-(Q201-D)`, `Net-(D201-K)`, `Net-(D209-K)`, `Net-(Q201-S)`.
+  - [ ] Re-assign the 30 stale `LV` and 5 stale `Safety` rules too.
+  - [ ] Name these nets with labels in the schematic, so renaming can't break the rules again.
+  - [ ] Refill zones. Confirm 2.5 mm from ground at D201, D202, TH201, C205, R201, R206, R208 and Q201.
+- [ ] **Heatsink pads to ground:** 0.25 mm in Dec 2023, 0.51 mm in Jan 2022. Increase to 2.5 mm, at least on HS201.
+- [ ] **Keep the Dec 2023 ground loop breaker fix** (R101 in parallel with C101).
+
+## 2. Schematic and BoM
+
+### [Issue #6](https://github.com/tristancollins/HiFi-BabyHuey/issues/6): R208 and R206
+
+- [ ] R208: 22R 2 W or more, flameproof, with a larger footprint raised off the board.
+- [ ] R206: 1k.
+- [ ] Decide on R209 (2 W) and R207 (1k) to match.
+
+### [Issue #7](https://github.com/tristancollins/HiFi-BabyHuey/issues/7): alternate MOSFET
+
+- [ ] Add SPP17N80C3 as the alternative to Q201, on the schematic and BoM.
+- [ ] Add an insulating pad and shouldered bush to the BoM. Confirm from the datasheet that its tab is the drain (expected): if so, an uninsulated one puts about 430 V on the heatsink.
+- [ ] Correct the schematic note saying no isolation is needed. It only applies to the fully encapsulated parts.
+- [ ] Fix the heatsink pad clearance above before closing this issue.
+
+### Ratings
+
+- [ ] C205: 500 V. Consider the same part for C210, C307 and C407.
+- [ ] R202 and R210: high-voltage types, or two in series.
+- [ ] R308, R309, R408, R409 (220k 2W): README history says the BoM part is too big for the footprint. The main sheet still lists 5083NW220K0JA100, but the Mouser sheet lists FMF200FTE52-220K. Pick one and check it fits.
+
+### BoM tidy-up
+
+- [ ] C206 row: "proper part number" UPW2C100MPD looks like a 10u part, but the row is 47u. It probably belongs to C209.
+- [ ] 470r trimmers: 3 needed (RV201, RV302, RV402), but the Mouser sheet has 2. The listed part (3339P-1-501LF) is 500R.
+- [ ] 100r: 10 on the main sheet, 12 on the Mouser sheet.
+- [ ] R323, R423: three values listed (22k, 33k, 39k). Keep the chosen one.
+- [ ] C302, C303, C402, C403 and J112, J113: resolve the "change footprint" and "check footprint" notes.
+- [ ] Check stock and lifecycle of every part, especially Q201, Q202 and the 2N5551s.
+- [ ] Regenerate the spreadsheet and `bom/ibom.html` from the final design.
+
+### Circuit additions
+
+- [ ] Resistor from wiper to negative end on RV303, RV304, RV403, RV404 (try 1M), so an open wiper biases the valve off.
+- [ ] HT fuse, and ideally a fuse per output valve.
+- [ ] 100n 630V film capacitors beside C307 and C407.
+- [ ] Optional (DNP) small RF capacitor at each input.
+
+## 3. Layout
+
+In order of expected benefit:
+
+- [ ] Run D205's ground end straight to C202's ground pin. Its charging current now shares the plane between the two inputs.
+- [ ] Run D207's ground end straight to C204's ground pin.
+- [ ] Move channel 2's B+out track to the bottom layer where possible. It cuts a 77 mm slot in the ground plane.
+- [ ] Move channel 1's B+A track to the bottom layer, as in channel 2. It cuts 154 mm through the plane and isolates the corner around U302.
+- [ ] Extend the ground plane under the input and feedback tracks (now 22-63% covered), and add a stitched bottom pour around each input stage, with full HV clearance.
+- [ ] Re-route PlateA away from R306/R406 and the input grids.
+- [ ] EL34 sockets: increase heater to screen-pin spacing from 2.0-2.2 mm to 2.5 mm.
+
+**Leave alone:** paired heater routing, heater elevation, grid-stopper positions, per-channel supply filtering and the single ground plane.
+
+## 4. Release checks
+
+- [ ] DRC: review every remaining clearance error. Of the 36 in Dec 2023, 8 are heater to screen pin, and 28 are between adjacent transistor pins.
+- [ ] Q201's pins are 0.63 mm apart by package. Consider wider-spread leads or slots.
+- [ ] Set "rev 3" and the date in the title blocks and on the silkscreen. Both earlier versions say rev 1.
+- [ ] Re-export Gerbers, drill files, zip and schematic PDF.
+- [ ] Measure the HV clearances in the exported Gerbers, not just in KiCad.
+- [ ] README: make the 50 mA bias suggestion conditional on the uprated R208.
+- [ ] Close issues #6 and #7 once the changes are merged.
