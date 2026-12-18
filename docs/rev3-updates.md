@@ -26,6 +26,8 @@ Still planned (a sketch, not final routing):
 
 ## 2. Schematic and BoM
 
+Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.md).
+
 ### [Issue #6](https://github.com/tristancollins/HiFi-BabyHuey/issues/6): R208 and R206
 
 - [ ] R208: 22R 2 W or more, flameproof, with a larger footprint raised off the board.
@@ -63,6 +65,8 @@ Still planned (a sketch, not final routing):
 - [ ] Optional (DNP) small RF capacitor at each input.
 
 ## 3. Layout
+
+Trial and suggested rules for using vias: [via-routing.md](via-routing.md).
 
 In order of expected benefit:
 
