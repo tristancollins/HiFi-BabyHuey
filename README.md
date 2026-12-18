@@ -2,6 +2,14 @@
 
 An "Engineer's" Baby Huey EL34 PCB
 
+> [!WARNING]
+> **Do not order boards from the current Gerbers (`Gerbers/` and `Gerbers.zip`, December 2023).**
+> The ground plane is only about 0.5 mm from tracks and pads at around 430 V DC, instead of the intended 2.5 mm.
+> If your board says "Dec 2023" on the silkscreen, do not power it up.
+>
+> Boards marked "Jan 2022" do not have this fault. A corrected design is in progress on the
+> [`build-and-rev3-lists`](https://github.com/tristancollins/HiFi-BabyHuey/blob/build-and-rev3-lists/docs/rev3-updates.md) branch, but its Gerbers have not been re-exported yet.
+
 ## BoM
 
 - Included as excel file
