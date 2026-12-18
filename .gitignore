@@ -5,3 +5,4 @@ _autosave*
 .DS_Store
 .bak
 *.kicad_prl
+BabyHuey-backups/
