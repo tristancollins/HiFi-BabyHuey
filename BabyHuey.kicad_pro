@@ -646,107 +646,107 @@
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(D210-Pad2)"
+        "pattern": "Net-(D210-A)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(D301-Pad1)"
+        "pattern": "Net-(D301-K)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(D301-Pad2)"
+        "pattern": "Net-(D301-A)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(D303-Pad1)"
+        "pattern": "Net-(D303-K)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(D304-Pad1)"
+        "pattern": "Net-(D304-K)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(D401-Pad1)"
+        "pattern": "Net-(D401-K)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(D401-Pad2)"
+        "pattern": "Net-(D401-A)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(D403-Pad1)"
+        "pattern": "Net-(D403-K)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(D404-Pad1)"
+        "pattern": "Net-(D404-K)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q202-Pad3)"
+        "pattern": "Net-(Q202-S)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q301-Pad1)"
+        "pattern": "Net-(Q301-E)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q302-Pad1)"
+        "pattern": "Net-(Q302-E)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q303-Pad2)"
+        "pattern": "Net-(Q303-B)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q303-Pad3)"
+        "pattern": "Net-(Q303-C)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q304-Pad2)"
+        "pattern": "Net-(Q304-B)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q304-Pad3)"
+        "pattern": "Net-(Q304-C)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q306-Pad2)"
+        "pattern": "Net-(Q306-B)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q307-Pad2)"
+        "pattern": "Net-(Q307-B)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q401-Pad1)"
+        "pattern": "Net-(Q401-E)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q402-Pad1)"
+        "pattern": "Net-(Q402-E)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q403-Pad2)"
+        "pattern": "Net-(Q403-B)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q403-Pad3)"
+        "pattern": "Net-(Q403-C)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q404-Pad2)"
+        "pattern": "Net-(Q404-B)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q404-Pad3)"
+        "pattern": "Net-(Q404-C)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q406-Pad2)"
+        "pattern": "Net-(Q406-B)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(Q407-Pad2)"
+        "pattern": "Net-(Q407-B)"
       },
       {
         "netclass": "LV",
@@ -766,11 +766,11 @@
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(R326-Pad2)"
+        "pattern": "Net-(U302A-G1)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(R327-Pad2)"
+        "pattern": "Net-(U303A-G1)"
       },
       {
         "netclass": "LV",
@@ -790,31 +790,27 @@
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(R426-Pad2)"
+        "pattern": "Net-(U402A-G1)"
       },
       {
         "netclass": "LV",
-        "pattern": "Net-(R427-Pad2)"
+        "pattern": "Net-(U403A-G1)"
       },
       {
         "netclass": "Safety",
-        "pattern": "Net-(C101-Pad1)"
+        "pattern": "Net-(D101-A)"
       },
       {
         "netclass": "Safety",
-        "pattern": "Net-(D101-Pad1)"
+        "pattern": "Net-(D101-K)"
       },
       {
         "netclass": "Safety",
-        "pattern": "Net-(D101-Pad2)"
+        "pattern": "Net-(D102-A)"
       },
       {
         "netclass": "Safety",
-        "pattern": "Net-(D102-Pad2)"
-      },
-      {
-        "netclass": "Safety",
-        "pattern": "Net-(J107-Pad1)"
+        "pattern": "Net-(J107-Pin_1)"
       },
       {
         "netclass": "VHV",
@@ -902,7 +898,7 @@
       },
       {
         "netclass": "VHV",
-        "pattern": "Net-(C205-Pad1)"
+        "pattern": "Net-(Q201-D)"
       },
       {
         "netclass": "VHV",
@@ -910,15 +906,15 @@
       },
       {
         "netclass": "VHV",
-        "pattern": "Net-(D201-Pad1)"
+        "pattern": "Net-(D201-K)"
       },
       {
         "netclass": "VHV",
-        "pattern": "Net-(D209-Pad1)"
+        "pattern": "Net-(D209-K)"
       },
       {
         "netclass": "VHV",
-        "pattern": "Net-(Q201-Pad3)"
+        "pattern": "Net-(Q201-S)"
       }
     ]
   },
