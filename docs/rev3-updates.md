@@ -4,6 +4,16 @@ Corrections and improvements to the Dec 2023 design. Changes to the existing amp
 
 > **Do not order boards from the Dec 2023 Gerbers.** About 430 V is only 0.51 mm from ground.
 
+## Pictures
+
+Done so far: ground copper pulled back from the ~430 V nets.
+
+![Changes done](images/rev3-done.png)
+
+Still planned (a sketch, not final routing):
+
+![Changes planned](images/rev3-planned.png)
+
 ## 1. Must fix
 
 - [ ] **Restore HV clearances.** KiCad 7 renamed nets, so 39 of the 103 net-class rules matched nothing. The rules are now fixed, and the board has been refilled in KiCad 10. **The Gerbers still have the fault until they are re-exported.**

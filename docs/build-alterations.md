@@ -2,6 +2,8 @@
 
 For the first-release board, marked "Jan 2022" on the silkscreen. Changes to the PCB design are in [rev3-updates.md](rev3-updates.md).
 
+**Step-by-step instructions with pictures: [build-instructions.md](build-instructions.md).**
+
 **Symptom:** slight hum that comes and goes, sometimes silent, not audible with music playing.
 
 > **Before any work:** switch off, unplug, wait, and measure B+ (R334), C205 and the bias supply (R332) to ground. All should be near 0 V. C205 sits before the ripple filter, so check it separately.
@@ -10,9 +12,9 @@ For the first-release board, marked "Jan 2022" on the silkscreen. Changes to the
 
 - [ ] **Repair the ground loop breaker.** R101 (10R) is in series with C101 instead of in parallel, so audio ground has no resistive path to chassis and can float. This is a plausible cause of hum that varies, but it isn't proven.
   - [ ] Before: unplugged, discharged, inputs and speakers disconnected, measure audio ground (TP304) to chassis. Expect a diode-like or open reading, not 10R. If it is already about 10R or lower, stop: there is another ground-to-chassis path to find first.
-  - [ ] Lift R101's right-hand lead (the end nearest C101, seen from the component side with channel 1 on the left).
-  - [ ] Wire that lead to C101's **left-hand** pad (GNDA).
-  - [ ] Wire the vacated R101 pad, which a track still joins to C101's right-hand pad, to R101's **left-hand** pad (the MH109 chassis side).
+  - [ ] Cut R101's right-hand lead (the end nearest C101, seen from the component side with channel 1 on the left), leaving a stub in the board.
+  - [ ] Wire A: the cut lead on R101's body to the banded end of D103 (ground).
+  - [ ] Wire B: the stub, which a track still joins to C101, to R101's left-hand lead (the MH109 chassis side).
   - [ ] After: TP304 to chassis should read about 10R. No tracks need cutting.
 - [ ] **Uprate R208** (22R) to 2 W or more, flameproof, stood off the board ([issue #6](https://github.com/tristancollins/HiFi-BabyHuey/issues/6)). It dissipates about 0.6 W at 40 mA per valve, which is all of the fitted part's rating.
 - [ ] **Leave the bias at 40 mA per valve until R208 is changed.** At 50 mA it would dissipate about 0.9 W.
