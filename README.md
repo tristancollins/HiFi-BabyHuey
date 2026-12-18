@@ -49,9 +49,9 @@ Area:	48356.2259 sq. mm
 
 ### Step 3
 
-- Move the multimeters to the bias test points (TP303 & TP304) for the power valves of channel one.
+- Move the multimeters to the bias test points (TP303 & TP305) for the power valves of channel one, with the black leads on ground (TP304).
 - Switch on, let things warm up and then adjust the trim pots to read 0.4Vdc on each multimeter (change the range if needed).
-- Once thats done, **KEEPING ONE HAND IN YOUR POCKET**, move the probes to the other channel (TP403 & TP404) and do the same.
+- Once thats done, **KEEPING ONE HAND IN YOUR POCKET**, move the probes to the other channel (TP403 & TP405, with ground at TP404) and do the same.
 - It will take a few goes going back and forth to get both sides to match.
 
 ### Step 4
