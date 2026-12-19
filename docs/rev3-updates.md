@@ -69,7 +69,7 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 
 ## 3. Layout
 
-**Keep the heater tracks as they are.** Heater- runs along the top with Heater+ directly below it on the bottom, for most of its length. Don't move or thin them, and lock them before running KiCad's track clean-up.
+**Keep the heater tracks as they are,** apart from the small shift at the EL34 sockets on the `layout-trial` branch. Heater- runs along the top with Heater+ directly below it on the bottom, for most of its length. Don't move or thin them, and lock them before running KiCad's track clean-up.
 
 Trial and suggested rules for using vias: [via-routing.md](via-routing.md).
 
@@ -83,14 +83,14 @@ In order of expected benefit:
 - [ ] Move channel 1's B+A track to the bottom layer, as in channel 2. It cuts 154 mm through the plane and isolates the corner around U302.
 - [ ] Extend the ground plane under the input and feedback tracks (now 22-63% covered), and add a stitched bottom pour around each input stage, with full HV clearance.
 - [ ] Re-route PlateA away from R306/R406 and the input grids.
-- [ ] EL34 sockets: increase heater to screen-pin spacing from 2.0-2.2 mm to 2.5 mm.
+- [x] EL34 sockets: increase heater to screen-pin spacing from 2.0-2.2 mm to 2.5 mm. Done on `layout-trial`.
 
 **Leave alone:** paired heater routing, heater elevation, grid-stopper positions, per-channel supply filtering and the single ground plane.
 
 ## 4. Release checks
 
-- [ ] DRC: review every remaining clearance error. After the refill there are 45, none involving the ground plane: 8 are heater to screen pin, 28 are between adjacent transistor pins, and 9 are around Q201's pins.
-- [ ] Q201's pins are 0.63 mm apart by package. Consider wider-spread leads or slots.
+- [ ] DRC: review every remaining clearance error. `layout-trial` has 35, none involving the ground plane: 24 between the small transistors' pins, 4 at Q202 and 7 around Q201.
+- [x] Q201's pins were 0.63 mm apart. `layout-trial` uses a footprint with the middle leg bent forward, which gives 1.69 mm.
 - [ ] Set "rev 3" and the date in the title blocks and on the silkscreen. Both earlier versions say rev 1.
 - [ ] Re-export Gerbers, drill files, zip and schematic PDF.
 - [ ] Measure the HV clearances in the exported Gerbers, not just in KiCad.

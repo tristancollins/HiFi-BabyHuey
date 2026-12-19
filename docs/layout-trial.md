@@ -4,7 +4,7 @@
 
 ![Before and after](images/layout-trial.png)
 
-Only R426 has moved, and the circuit and heater tracks are unchanged. The routing was first done by a script, then tidied by hand. The heater tracks are now locked so KiCad's clean-up can't remove them.
+Only R426 and D209 have moved, and the circuit is unchanged. The heater tracks only shift slightly at the EL34 sockets. The routing was first done by a script, then tidied by hand. The heater tracks are now locked so KiCad's clean-up can't remove them.
 
 ## What changed
 
@@ -20,6 +20,8 @@ Only R426 has moved, and the circuit and heater tracks are unchanged. The routin
 6. **Second ground area on the bottom**, covering the same part of each channel (around C307 and C407) and linked across the middle, below the rectifier tracks. 65 vias join it to the top plane. It lowers the resistance of the supply returns, and is shaped to stay clear of the rectifier ground tracks and the input sockets. It isn't a copy of the top zone, because that would merge with the rectifier ground tracks.
 7. **Ground pulled back from Q201's heatsink:** 2.25 mm. R202's pin is 2.28 mm away, so 2.5 mm would need a part to move.
 8. **R426 moved 2.3 mm towards its socket,** to match R326, R327 and R427. It was further away in the original too.
+9. **Heaters moved away from the EL34 screen pins.** The 2 mm runs shift 0.36 to 0.54 mm sideways at each socket, so the gap to pin 4 is 2.51 mm (was 1.97 to 2.15). Widths and layers are unchanged, and + still runs below −. The gap to the grid pin is now 1.7 mm (was about 2.1).
+10. **New Q201 footprint,** `TO-220F-3_Vertical_MidLegForward2.54mm-TC`. The middle leg (drain) bends 2.54 mm forward, away from the heatsink, so the pins are 1.69 mm apart instead of 0.64. D209 moves 2.3 mm to keep clear. The outer pins and heatsink haven't moved.
 
 ## Track widths
 
@@ -31,7 +33,7 @@ Everything is 0.5 mm unless listed. With 35 µm copper, that carries about 1.4 A
 | ULA, ULB | 0.8 mm |
 | Rectifier ground tracks | 2 mm |
 | Loop breaker | 3 mm |
-| Heaters (unchanged) | 2 mm, with 1 mm links |
+| Heaters (widths unchanged) | 2 mm, with 1 mm links |
 
 - Both halves of each pair now match. B+A and ULA had been widened but not B+B and ULB, and the same went for some transformer inputs.
 - Q201's source track stays at 0.5 mm, because there is no room for more between its pins. It is about 10 mm long.
@@ -42,12 +44,12 @@ Everything is 0.5 mm unless listed. With 35 µm copper, that carries about 1.4 A
 | | Before | Trial |
 |---|---|---|
 | Signal and supply track on top | 799 mm | 467 mm |
-| Signal and supply track, both sides | 4,065 mm | 4,099 mm |
+| Signal and supply track, both sides | 4,065 mm | 4,098 mm |
 | Vias | 3 | 94 (65 join the two ground areas) |
-| Ground plane area, top | 31,192 mm² | 32,721 mm² |
-| Ground area, bottom | none | 9,952 mm² |
+| Ground plane area, top | 31,192 mm² | 32,716 mm² |
+| Ground area, bottom | none | 9,954 mm² |
 | Unconnected | 0 | 0 |
-| Clearance errors | 45 | 45 (none on new tracks) |
+| Clearance errors | 45 | 35 (see below) |
 
 Calculated ground noise between the two inputs, in µV per amp of current:
 
@@ -56,9 +58,9 @@ Calculated ground noise between the two inputs, in µV per amp of current:
 | Bias rectifier | 178 | 0 |
 | HT rectifier | 29 | 0 |
 | Driver rectifier | 27 | 0 |
-| Channel 1 supply return | 446 | **564 (worse)** |
-| Channel 2 supply return | 345 | 366 (slightly worse) |
-| HT smoothing, C205 to C210 | 45 | 47 (about the same) |
+| Channel 1 supply return | 446 | **560 (worse)** |
+| Channel 2 supply return | 345 | 368 (slightly worse) |
+| HT smoothing, C205 to C210 | 45 | 51 (slightly worse) |
 
 These come from a simple resistance model of the ground copper. They leave out magnetic pick-up, and nothing has been built or measured. The zeros mean "none through the plane", not "no noise".
 
@@ -87,7 +89,7 @@ The first version avoided the top layer too strongly, so some tracks took long d
 ## ERC and DRC messages
 
 - **ERC:** no errors. About 60 warnings remain, nearly all because KiCad's current symbols differ from the 2022 copies stored in the schematic.
-- **DRC:** the 45 clearance errors are real and need reviewing. The library mismatch warnings are only differences from KiCad's current footprints.
+- **DRC:** 35 clearance errors remain. 24 are the small transistors' base and emitter pins (0.43 mm, normally under 1 V apart) and 4 are Q202's pins (0.64 mm, normally a few volts). The other 7 are Q201's pins and the tracks to them: 1.69 mm at the tightest, against a 2.5 mm rule. The library mismatch warnings are only differences from KiCad's current footprints.
 - Don't use "Update Footprints from Library" on the whole board. It could change pads and holes that are known to fit.
 
 ## Still to look at
@@ -95,5 +97,5 @@ The first version avoided the top layer too strongly, so some tracks took long d
 - The two channels' tracks don't match exactly.
 - The bottom ground area puts ground close to joints on the solder side. High-voltage copper keeps its 2.5 mm gap, but take care when soldering.
 - Check that no via sits under metal or somewhere awkward for soldering.
-- Existing clearance errors remain: Q201's pins, heater to screen pins, and the small transistors.
+- When fitting Q201, bend the middle leg forward before soldering. Check the bend against a real part before ordering boards.
 - The Gerbers, and the pictures in the README, still show the old layout.

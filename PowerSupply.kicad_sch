@@ -1728,7 +1728,7 @@
     (property "Value" "FQPF8N60C" (at 127 26.6446 90)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical" (at 124.46 27.94 0)
+    (property "Footprint" "TC Valves:TO-220F-3_Vertical_MidLegForward2.54mm-TC" (at 124.46 27.94 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "~" (at 127 33.02 0)
