@@ -265,7 +265,7 @@
         (name "NC" (effects (font (size 1.27 1.27))))
         (number "6" (effects (font (size 1.27 1.27))))
       )
-      (pin power_in line (at -2.54 -8.89 90) (length 3.81)
+      (pin passive line (at -2.54 -8.89 90) (length 3.81)
         (name "F1" (effects (font (size 1.27 1.27))))
         (number "8" (effects (font (size 1.27 1.27))))
       )
