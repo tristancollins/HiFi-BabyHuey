@@ -1,4 +1,4 @@
-name: Render PCB
+name: KiCad outputs
 on:
   push:
     branches:
@@ -6,14 +6,14 @@ on:
       - build-and-rev3-lists
   pull_request:
 # A PR from a listed branch triggers both a push run and a PR run on the
-# same commit; let only the newest one commit the renders.
+# same commit; let only the newest one commit the outputs.
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 jobs:
-  render:
+  outputs:
     runs-on: ubuntu-latest
-    # Skip PRs from forks: GITHUB_TOKEN can't push the renders back to them
+    # Skip PRs from forks: GITHUB_TOKEN can't push the outputs back to them
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: write
@@ -24,10 +24,24 @@ jobs:
         uses: actions/checkout@v5
         with:
           # On a PR, check out the PR branch itself (not GitHub's temporary
-          # merge ref) so the renders can be committed back to it.
+          # merge ref) so the outputs can be committed back to it.
           ref: ${{ github.head_ref || github.ref_name }}
-          # Full history, so the render step can tell if the board has changed
+          # Full history, so each step can tell if its source files have changed
           fetch-depth: 0
+      - name: Export schematic PDF
+        run: |
+          # The PDF holds its creation time, so only redo it when needed
+          last=$(git log -1 --format=%H -- BabyHuey.pdf)
+          if [ -n "$last" ] && git diff --quiet "$last" HEAD -- \
+              '*.kicad_sch' .github/workflows/kicad-outputs.yml; then
+            echo "Schematic unchanged since the last PDF"
+            exit 0
+          fi
+          docker run --rm --user root -v "$PWD:/work" -w /work \
+            kicad/kicad:10.0-full \
+            kicad-cli sch export pdf --black-and-white \
+            --output BabyHuey.pdf BabyHuey.kicad_sch
+          test -s BabyHuey.pdf
       # The -full image is needed for the 3D models. The zoom and image shape
       # make the board fill the frame; adjust them if the outline changes.
       - name: Render PCB (populated and bare)
@@ -36,7 +50,7 @@ jobs:
           # several MB of PNG) when the board or this workflow has changed.
           last=$(git log -1 --format=%H -- pcb/BabyHuey-render-bare.png)
           if [ -n "$last" ] && git diff --quiet "$last" HEAD -- \
-              BabyHuey.kicad_pcb .github/workflows/pcb-render.yml; then
+              BabyHuey.kicad_pcb .github/workflows/kicad-outputs.yml; then
             echo "Board unchanged since the last render"
             exit 0
           fi
@@ -52,14 +66,14 @@ jobs:
           render pcb/BabyHuey-render.png
           # An empty model path leaves the parts off, so tracks and silk show
           render pcb/BabyHuey-render-bare.png -e KICAD10_3DMODEL_DIR=/nonexistent
-      - name: Commit and push renders
+      - name: Commit and push outputs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add pcb/BabyHuey-render.png pcb/BabyHuey-render-bare.png
+          git add BabyHuey.pdf pcb/BabyHuey-render.png pcb/BabyHuey-render-bare.png
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Update PCB renders [skip ci]"
+          git commit -m "Update schematic PDF and PCB renders [skip ci]"
           git push origin "HEAD:refs/heads/$BRANCH"

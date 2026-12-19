@@ -50,7 +50,7 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 
 ### BoM tidy-up
 
-- [ ] R302/R402 and RV301/RV401: mark as alternatives. One builder fitted both.
+- [x] R302/R402 and RV301/RV401: marked as alternatives in the spreadsheet. The schematic already says "Populate only one", but one builder fitted both, so consider a note on the silkscreen.
 - [ ] D301, D302, D401, D402: mark the polarity clearly, and note that they must be red. One builder fitted them reversed, and blue ones upset the current source.
 - [x] C206 row: "proper part number" UPW2C100MPD looks like a 10u part, but the row is 47u. It probably belongs to C209.
 - [x] 470r trimmers: 3 needed (RV201, RV302, RV402), but the Mouser sheet has 2. The listed part (3339P-1-501LF) is 500R.

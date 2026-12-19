@@ -34,7 +34,7 @@ Also in the spreadsheet:
 | Q305, Q308, Q405, Q408 | STU9HN65M2 is end of life; 709 left | Buy now, or change to STU7N60M2 (2,824 in stock, same package). Not tried in this circuit |
 | C208 | UPM2W100MHD is end of life; 4,573 left | Keep for now. UCY2W100MPD is current, but needs a 5 mm pitch footprint |
 | Off-board LED | LXH387USBD-150 is obsolete | Choose another |
-| R302/R402 and RV301/RV401 | The BoM lists both, but only one of each pair should be fitted (#138) | Now noted in the spreadsheet. Mark it on the schematic too |
+| R302/R402 and RV301/RV401 | The BoM lists both, but only one of each pair should be fitted (#138) | Now noted in the spreadsheet. The schematic already says "Populate only one" |
 | R213 | "TBD" in the schematic | Give it a value or mark it DNP |
 
 ## Rating changes, for the rev 3 layout
