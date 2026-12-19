@@ -4,27 +4,44 @@
 
 ![Before and after](images/layout-trial.png)
 
-No part has moved, and the schematic and heater tracks are unchanged. The heater tracks are now locked so KiCad's clean-up can't remove them.
+Only R426 has moved, and the schematic and heater tracks are unchanged. The heater tracks are now locked so KiCad's clean-up can't remove them.
 
 ## What changed
 
 1. **Ground plane kept whole.** High-voltage tracks moved to the bottom, with short hops on top where they have to cross. Low-voltage tracks may use the top where that gives a direct route, because they only cut a slot about 1.5 mm wide (5.5 mm for high voltage).
 2. **Rectifier ground currents kept out of the plane.** D203/D204, D205 and D207 now each have their own 2 mm ground track straight to C205, C202 and C204. The only join to the plane is at the capacitor.
-3. **Supplies go to the capacitor first, then the load:** C210 (B+), C307 and C407 (each channel), C203 (driver), C211 (bias). Channel 1's B+ used to tap off before C210, and its bias feed before C211.
+3. **Supplies go to the capacitor first, then the load:** C210 (B+), C307 and C407 (each channel), C203 (driver). Channel 1's B+ used to tap off before C210. The bias supply is the exception: it runs in one line from R209 past D210 and R212 to C211, and channel 1 taps off near R209. At about 11 mA per channel that makes no practical difference.
 4. **PlateA moved away from the input:** 6.4 mm from the input track, up from 3.4 to 3.8 mm.
-5. **Wider supply tracks:** most high-current supply tracks are now 1 mm instead of 0.5 mm.
+5. **Wider supply tracks:** see [Track widths](#track-widths).
 6. **Second ground area on the bottom**, covering the same part of each channel (around C307 and C407) and linked across the middle, below the rectifier tracks. 65 vias join it to the top plane. It lowers the resistance of the supply returns, and is shaped to stay clear of the rectifier ground tracks and the input sockets. It isn't a copy of the top zone, because that would merge with the rectifier ground tracks.
 7. **Ground pulled back from Q201's heatsink:** 2.25 mm. R202's pin is 2.28 mm away, so 2.5 mm would need a part to move.
+8. **R426 moved 2.3 mm towards its socket,** to match R326, R327 and R427. It was further away in the original too.
+
+## Track widths
+
+Everything is 0.5 mm unless listed. With 35 µm copper, that carries about 1.4 A for a 10 °C rise (IPC-2221 estimate), far more than any signal, bias or driver track needs.
+
+| Tracks | Width |
+|---|---|
+| HT, bias and driver supply inputs, B+, B+A, B+B, B+out | 1 mm |
+| ULA, ULB | 0.8 mm |
+| Rectifier ground tracks | 2 mm |
+| Loop breaker | 3 mm |
+| Heaters (unchanged) | 2 mm, with 1 mm links |
+
+- Both halves of each pair now match. B+A and ULA had been widened but not B+B and ULB, and the same went for some transformer inputs.
+- Q201's source track stays at 0.5 mm, because there is no room for more between its pins. It is about 10 mm long.
+- The heaters are the busiest tracks. If all six valves are fed from one connector, about 6.6 A flows in the short 2 mm track beside it: roughly 30 °C rise by the same estimate. That is acceptable, but 70 µm (2 oz) copper would help if you reorder.
 
 ## Results
 
 | | Before | Trial |
 |---|---|---|
 | Signal and supply track on top | 799 mm | 437 mm |
-| Signal and supply track, both sides | 4,065 mm | 4,218 mm |
+| Signal and supply track, both sides | 4,065 mm | 4,143 mm |
 | Vias | 3 | 96 (65 join the two ground areas) |
 | Ground plane area, top | 31,192 mm² | 32,716 mm² |
-| Ground area, bottom | none | 9,785 mm² |
+| Ground area, bottom | none | 9,832 mm² |
 | Unconnected | 0 | 0 |
 | Clearance errors | 45 | 45 (none on new tracks) |
 
@@ -36,7 +53,7 @@ Calculated ground noise between the two inputs, in µV per amp of current:
 | HT rectifier | 29 | 0 |
 | Driver rectifier | 27 | 0 |
 | Channel 1 supply return | 446 | **569 (worse)** |
-| Channel 2 supply return | 345 | 364 (slightly worse) |
+| Channel 2 supply return | 345 | 366 (slightly worse) |
 | HT smoothing, C205 to C210 | 45 | 47 (about the same) |
 
 These come from a simple resistance model of the ground copper. They leave out magnetic pick-up, and nothing has been built or measured. The zeros mean "none through the plane", not "no noise".
@@ -59,12 +76,12 @@ The first version avoided the top layer too strongly, so some tracks took long d
 | Ch 1 GridB | 61 mm | 82 mm | 59 mm |
 | Ch 2 V_neg | 203 mm | 277 mm | 233 mm |
 | Ch 1 V_neg | 192 mm | 223 mm | 207 mm |
-| V_Driver | 293 mm | 296 mm | 268 mm |
+| V_Driver | 293 mm | 296 mm | 248 mm |
 
 These are longer than the original on purpose:
 
 - **PlateA** (77 mm, was 55): goes round the input instead of past it.
-- **B+ and V_Bias:** go to their capacitor before the load.
+- **B+:** goes to its capacitor before the load.
 
 ## Still to look at
 
