@@ -22,6 +22,7 @@ Only R426 and D209 have moved, and the circuit is unchanged. The heater tracks o
 8. **R426 moved 2.3 mm towards its socket,** to match R326, R327 and R427. It was further away in the original too.
 9. **Heaters moved away from the EL34 screen pins.** The 2 mm runs shift 0.36 to 0.54 mm sideways at each socket, so the gap to pin 4 is 2.51 mm (was 1.97 to 2.15). Widths and layers are unchanged, and + still runs below −. The gap to the grid pin is now 1.7 mm (was about 2.1).
 10. **New Q201 footprint,** `TO-220F-3_Vertical_MidLegForward2.54mm-TC`. The middle leg (drain) bends 2.54 mm forward, away from the heatsink, so the pins are 1.69 mm apart instead of 0.64. D209 moves 2.3 mm to keep clear. The outer pins and heatsink haven't moved.
+11. **Longer footprints for R208 and R210** (15.24 mm between holes), added after the results below. R211 moves up 1 mm, and the tracks around R208 and TH201 are re-routed. R208's pad is 2.7 mm from the heatsink outline. DRC still shows 35 clearance errors, and the HT smoothing figure rises to 57 µV per amp.
 
 ## Track widths
 

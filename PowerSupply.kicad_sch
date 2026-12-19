@@ -4323,7 +4323,7 @@
 				)
 			)
 		)
-		(property "Value" "22r"
+		(property "Value" "22r 2W"
 			(at 135.89 27.5336 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4333,7 +4333,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal"
 			(at 135.89 28.702 90)
 			(hide yes)
 			(show_name no)
@@ -4365,7 +4365,7 @@
 				)
 			)
 		)
-		(property "mpn" "LR1F22R"
+		(property "mpn" "PR02000202209JR500"
 			(at 135.89 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -5226,7 +5226,7 @@
 				)
 			)
 		)
-		(property "Value" "10r"
+		(property "Value" "10r 1W"
 			(at 135.89 76.4286 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5268,7 +5268,7 @@
 				)
 			)
 		)
-		(property "mpn" "LR1F10R"
+		(property "mpn" "PR01000101009JR500"
 			(at 135.89 79.375 0)
 			(hide yes)
 			(show_name no)
@@ -6688,7 +6688,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 109.855 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -7194,7 +7194,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal"
 			(at 162.687 39.37 90)
 			(hide yes)
 			(show_name no)
@@ -7226,7 +7226,7 @@
 				)
 			)
 		)
-		(property "mpn" "LR1F330K"
+		(property "mpn" "HVR3700003303JR500"
 			(at 164.465 39.37 0)
 			(hide yes)
 			(show_name no)

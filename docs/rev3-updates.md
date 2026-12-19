@@ -30,9 +30,10 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 
 ### [Issue #6](https://github.com/tristancollins/HiFi-BabyHuey/issues/6): R208 and R206
 
-- [ ] R208: 22R 2 W or more, flameproof, with a larger footprint raised off the board.
+- [x] R208: 22R 2 W, flameproof, with a longer footprint. Stand it at least 5 mm off the board.
 - [ ] R206: 1k.
-- [ ] Decide on R209 (2 W) and R207 (1k) to match.
+- [x] R209: 10R 1 W, flameproof, same footprint.
+- [ ] Decide on R207 (1k) to match R206.
 
 ### [Issue #7](https://github.com/tristancollins/HiFi-BabyHuey/issues/7): alternate MOSFET
 
@@ -45,7 +46,7 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 ### Ratings
 
 - [ ] C205: 500 V. Consider the same part for C210, C307 and C407.
-- [ ] R202 and R210: high-voltage types, or two in series.
+- [x] R202 and R210: high-voltage types. R210 has a longer footprint.
 - [ ] R308, R309, R408, R409 (220k 2W): README history says the BoM part is too big for the footprint. The main sheet still lists 5083NW220K0JA100, but the Mouser sheet lists FMF200FTE52-220K. Pick one and check it fits.
 
 ### BoM tidy-up

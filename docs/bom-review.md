@@ -39,16 +39,23 @@ Also in the spreadsheet:
 
 ## Rating changes, for the rev 3 layout
 
-All of these are in stock. They are not applied yet, because they change a value or footprint.
+Applied to the schematic, board and spreadsheet on 19 December 2026. All were in stock that day.
+
+| Ref | Was | Now | Max body | Holes | Why |
+|---|---|---|---|---|---|
+| R208 (22R) | LR1F22R | PR02000202209JR500, 2 W flameproof | 12.0 x 3.9 mm | 15.24 mm | Issue #6. Runs at 0.6 to 1 W. Stand it at least 5 mm off the board |
+| R209 (10R) | LR1F10R | PR01000101009JR500, 1 W flameproof | 8.0 x 2.5 mm | 10.16 mm | Carries about 22 mA, so 2 W isn't needed |
+| R202 (1M) | MF0207FRE52-1M | HVR2500001004FR500, 0.25 W, 1,600 V | 7.5 x 2.5 mm | 10.16 mm | Sees about 420 V and 0.18 W |
+| R210 (330k) | LR1F330K | HVR3700003303JR500, 0.5 W, 3,500 V | 12.0 x 4.0 mm | 15.24 mm | Sees about 350 V and 0.37 W |
+
+Sizes are from the Vishay datasheets: [PR01/PR02](https://www.vishay.com/docs/28729/pr010203.pdf), [HVR25/HVR37](https://www.vishay.com/docs/30260/hvr2537.pdf).
+
+Not applied yet:
 
 | Ref | Proposed | Why |
 |---|---|---|
-| R208 | PR02000202209JR500 (22R 2 W) | Issue #6. Needs a longer footprint |
-| R209 | PR02000201009JR500 (10R 2 W) | To match |
 | R206, R207 | 1k, MBB02070C1001FRP00 | Issue #6 |
 | C205 | 500LXW47MEFR18X25 (500 V) | More voltage margin, same footprint |
-| R202 | HVR3700001004FR500 | High-voltage type. Needs a longer footprint |
-| R210 | VR37000003303JA100 | High-voltage type. Needs a longer footprint |
 
 ## Q201: the alternative FET
 
