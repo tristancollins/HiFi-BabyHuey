@@ -4,13 +4,17 @@
 
 ![Before and after](images/layout-trial.png)
 
-Only R426 has moved, and the schematic and heater tracks are unchanged. The heater tracks are now locked so KiCad's clean-up can't remove them.
+Only R426 has moved, and the circuit and heater tracks are unchanged. The routing was first done by a script, then tidied by hand. The heater tracks are now locked so KiCad's clean-up can't remove them.
 
 ## What changed
 
 1. **Ground plane kept whole.** High-voltage tracks moved to the bottom, with short hops on top where they have to cross. Low-voltage tracks may use the top where that gives a direct route, because they only cut a slot about 1.5 mm wide (5.5 mm for high voltage).
 2. **Rectifier ground currents kept out of the plane.** D203/D204, D205 and D207 now each have their own 2 mm ground track straight to C205, C202 and C204. The only join to the plane is at the capacitor.
-3. **Supplies go to the capacitor first, then the load:** C210 (B+), C307 and C407 (each channel), C203 (driver). Channel 1's B+ used to tap off before C210. The bias supply is the exception: it runs in one line from R209 past D210 and R212 to C211, and channel 1 taps off near R209. At about 11 mA per channel that makes no practical difference.
+3. **Simpler supply feeds.**
+   - B+ runs in one line from R208 to C210, and channel 1 taps off on the way, as it did originally. The shared 30 mm or so of track is about 15 mΩ, which is negligible.
+   - Channel 1's B+out goes straight across the top from R334 to the transformer terminal, then down to C307, with no vias. Channel 2 can't copy this, because R434 is over by the power supply.
+   - V_Driver goes from D206 to C203 first, then on to the rest. R205 joins the track between them.
+   - V_Bias runs from R209 past D210 and R212 to C211. Channel 1 taps off near R209.
 4. **PlateA moved away from the input:** 6.4 mm from the input track, up from 3.4 to 3.8 mm.
 5. **Wider supply tracks:** see [Track widths](#track-widths).
 6. **Second ground area on the bottom**, covering the same part of each channel (around C307 and C407) and linked across the middle, below the rectifier tracks. 65 vias join it to the top plane. It lowers the resistance of the supply returns, and is shaped to stay clear of the rectifier ground tracks and the input sockets. It isn't a copy of the top zone, because that would merge with the rectifier ground tracks.
@@ -37,11 +41,11 @@ Everything is 0.5 mm unless listed. With 35 µm copper, that carries about 1.4 A
 
 | | Before | Trial |
 |---|---|---|
-| Signal and supply track on top | 799 mm | 437 mm |
-| Signal and supply track, both sides | 4,065 mm | 4,143 mm |
-| Vias | 3 | 96 (65 join the two ground areas) |
-| Ground plane area, top | 31,192 mm² | 32,716 mm² |
-| Ground area, bottom | none | 9,832 mm² |
+| Signal and supply track on top | 799 mm | 467 mm |
+| Signal and supply track, both sides | 4,065 mm | 4,099 mm |
+| Vias | 3 | 94 (65 join the two ground areas) |
+| Ground plane area, top | 31,192 mm² | 32,721 mm² |
+| Ground area, bottom | none | 9,952 mm² |
 | Unconnected | 0 | 0 |
 | Clearance errors | 45 | 45 (none on new tracks) |
 
@@ -52,7 +56,7 @@ Calculated ground noise between the two inputs, in µV per amp of current:
 | Bias rectifier | 178 | 0 |
 | HT rectifier | 29 | 0 |
 | Driver rectifier | 27 | 0 |
-| Channel 1 supply return | 446 | **569 (worse)** |
+| Channel 1 supply return | 446 | **564 (worse)** |
 | Channel 2 supply return | 345 | 366 (slightly worse) |
 | HT smoothing, C205 to C210 | 45 | 47 (about the same) |
 
@@ -62,7 +66,7 @@ These come from a simple resistance model of the ground copper. They leave out m
 
 **Almost certainly not.** It was 724 before the bottom ground area was added. The original board does better partly because channel 1's V_neg track cuts the plane and steers this current away from the input.
 
-- **Playing loud:** 100 mA of audio current in the return would give about 57 µV between the inputs, against 45 µV on the original. With a 1 V input signal that is about 85 dB down, and only while the music is loud.
+- **Playing loud:** 100 mA of audio current in the return would give about 56 µV between the inputs, against 45 µV on the original. With a 1 V input signal that is about 85 dB down, and only while the music is loud.
 - **Idle:** 1 mA of ripple would give about 0.6 µV, or 120 dB down.
 
 Both currents are assumed, not measured. This voltage also only matters where the source joins the two input grounds. Copying the original's cut in the plane would gain a little more, but isn't worth breaking up the ground for.
@@ -76,16 +80,19 @@ The first version avoided the top layer too strongly, so some tracks took long d
 | Ch 1 GridB | 61 mm | 82 mm | 59 mm |
 | Ch 2 V_neg | 203 mm | 277 mm | 233 mm |
 | Ch 1 V_neg | 192 mm | 223 mm | 207 mm |
-| V_Driver | 293 mm | 296 mm | 248 mm |
+| V_Driver | 293 mm | 296 mm | 237 mm |
 
-These are longer than the original on purpose:
+**PlateA** is longer than the original on purpose (77 mm, was 55). It goes round the input instead of past it.
 
-- **PlateA** (77 mm, was 55): goes round the input instead of past it.
-- **B+:** goes to its capacitor before the load.
+## ERC and DRC messages
+
+- **ERC:** no errors. About 60 warnings remain, nearly all because KiCad's current symbols differ from the 2022 copies stored in the schematic.
+- **DRC:** the 45 clearance errors are real and need reviewing. The library mismatch warnings are only differences from KiCad's current footprints.
+- Don't use "Update Footprints from Library" on the whole board. It could change pads and holes that are known to fit.
 
 ## Still to look at
 
-- The routing was done by a script. It meets the rules, but it would benefit from tidying by hand, and the two channels no longer match exactly.
+- The two channels' tracks don't match exactly.
 - The bottom ground area puts ground close to joints on the solder side. High-voltage copper keeps its 2.5 mm gap, but take care when soldering.
 - Check that no via sits under metal or somewhere awkward for soldering.
 - Existing clearance errors remain: Q201's pins, heater to screen pins, and the small transistors.
