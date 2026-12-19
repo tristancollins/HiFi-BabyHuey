@@ -2,6 +2,12 @@
 
 An "Engineer's" Baby Huey EL34 PCB
 
+![The PCB, populated](./pcb/BabyHuey-render.png)
+
+![The bare PCB](./pcb/BabyHuey-render-bare.png)
+
+These show the current design files and are redrawn by GitHub Actions when the board changes. The valves, heatsinks and 6-way output terminals are not drawn. Some positions shown filled are left empty in a build: see the BoM.
+
 ## BoM
 
 - Included as excel file
