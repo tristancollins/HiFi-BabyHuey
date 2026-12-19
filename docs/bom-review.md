@@ -2,7 +2,7 @@
 
 Stock was checked live through Mouser's API on **18 December 2026**, for one board. Every line is in [mouser-stock.csv](mouser-stock.csv).
 
-**48 of 52 order lines are in stock and current.** The only on-board part with no stock is **Q201**.
+**51 of 55 order lines are in stock and current.** The only on-board part with no stock is **Q201**.
 
 ## Changed
 
