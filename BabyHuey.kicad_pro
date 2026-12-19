@@ -1250,7 +1250,7 @@
       {
         "filename": "BabyHuey.kicad_sch",
         "name": "BabyHuey",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "16bd6381-8ac0-4bf2-9dce-ecc20c724b8d"
       }
     ],
     "used_designators": "",
@@ -1259,7 +1259,7 @@
   "sheets": [
     [
       "16bd6381-8ac0-4bf2-9dce-ecc20c724b8d",
-      ""
+      "BabyHuey"
     ],
     [
       "00000000-0000-0000-0000-000061151eca",
