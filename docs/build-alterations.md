@@ -21,7 +21,9 @@ For the first-release board, marked "Jan 2022" on the silkscreen. Changes to the
 
 ## 2. Reliability
 
-- [ ] **R206** (100R): change to 1k, per issue #6.
+- [ ] **R206** (100R): change to 1k, per issue #6. It protects D209 if B+ is shorted.
+- [ ] **Avoid quick off-and-on.** Let the valves cool for a minute or so before switching back on. One builder's Q201, D209 and R208 failed after a fast restart.
+- [ ] **Q201 can stay** while it works. If it fails, fit FCPF11N60F and replace D209 and R208 at the same time ([why](bom-review.md)). Buying one as a spare now is sensible.
 - [ ] **R209 and R207:** consider the same treatment, per issue #6. R209 (10R) carries little current, so this is for robustness.
 - [ ] **C205** (47u 450V): change to 500 V. Estimated at about 443 V with no valves fitted, and more on high mains.
   - Candidates with the same 18 mm / 7.5 mm footprint: Rubycon 500LXW47MEFR18X25 (25 mm tall) or Nichicon UCY2H470MHD6 (31.5 mm). Check height and stock.

@@ -1,74 +1,99 @@
 # BoM review (December 2026)
 
-Mouser's site could not be read automatically, so **stock is not confirmed**. Lifecycle notes come from distributor listings and manufacturer notices found by search, and some may be out of date.
+Stock was checked live through Mouser's API on **18 December 2026**, for one board. Every line is in [mouser-stock.csv](mouser-stock.csv).
 
-## Check live stock
+**48 of 52 order lines are in stock and current.** The only on-board part with no stock is **Q201**.
 
-1. Upload [mouser-check.csv](mouser-check.csv) to Mouser's BOM tool.
-2. Map `Manufacturer Part Number`, `Quantity` and `Customer Part Number`.
-3. Export the result and use it to update `BabyHuey.xlsx` and the part numbers in the schematic.
+## Changed
 
-The CSV holds the current parts, the proposed replacements, and alternatives to compare. **Don't order from it as it stands**: the alternatives are extra to the main parts.
+These keep the same value and footprint. They are updated in `BabyHuey.xlsx`, the schematic and the board file.
 
-## Needs replacing
-
-| Ref | Current | Found | Proposed |
+| Ref | Was | Now | Why |
 |---|---|---|---|
-| Q201 | FQPF8N60C | Obsolete; last-buy date was December 2022 | See the Q201 section below |
-| Q305, Q308, Q405, Q408 | STU9HN65M2 | Discontinued; Mouser was selling remaining stock | STU7N60M2: same package and G-D-S pinout, listed as active |
-| C209 | 517D106M160CC6AE3 | Obsolete | UCS2C100MPD (10 x 16 mm, 5 mm pitch). UPW2C100MPD, noted in the spreadsheet, is obsolete too |
+| C206, C211, C304, C305, C404, C405 | UPS2C470MHD1TO | EEU-EE2C470 | End of life. The new part is 10 mm wide on a 12.5 mm footprint, same 5 mm pitch |
+| C207, C306, C406 | UVR1E470MDD1TD | EEU-FR1E470 | End of life |
+| C209 | 517D106M160CC6AE3 | UCS2C100MPD | Obsolete |
+| C302, C303, C402, C403 | MKP10-.226305P22 | MKP1J032205F00JYSD | No stock. Same WIMA range; its size matches the footprint |
+| J101-J106, J108-J111 | 5441537 | 1935161 | End of life. The new part is the one the footprint is named after |
+| 2N5551 (12) | Central | Diotec | Central's was not listed. **Compare the pin order (E-B-C) with the datasheet before soldering** |
+| R308, R309, R408, R409 | 5083NW220K0JA100 | FMF200FTE52-220K | Spreadsheet only; the schematic already had this |
+| 1k, 1k 2W and 47k 2W resistors | Distributor codes | Manufacturer part numbers | Same or equivalent parts, now easier to look up |
 
-## At risk: check first
+Also in the spreadsheet:
 
-| Ref | Part | Concern |
+- Replaced part numbers are kept in the Notes column.
+- The parts not fitted (C301, C401, R301, R401) and the undecided R213 are listed again at the bottom. They were in the first BoMs in 2021.
+- R323/R423: 22k, 33k and 39k are alternatives for the shunt feedback. Fit one value; 22k is the default and 33k has also been used (#125, #165).
+- `Mouser` sheet: 100r is now 10 and the 500R trimmer is now 3, to match the board.
+
+## Still to decide
+
+| Ref | Issue | Suggestion |
 |---|---|---|
-| Q202 | FQPF7P20 | Listed as active, but little stock found. Alternative: IRFI9640GPBF (200 V, isolated) |
-| 2N5551 (12) | Central 2N5551 | onsemi's version is discontinued. Central's status not found; Diotec also makes one |
-| C206, C211, C304, C305, C404, C405 | UPS2C470MHD1TO | Another part in this Nichicon series is obsolete |
-| D101-D104 | SF51-B | No listing found. These don't need to be fast diodes; SB550A-E3/54 is already noted in the spreadsheet |
-| C302, C303, C402, C403 | MKP10-.226305P22 | No listing found. WIMA MKP1J032205F00JSSD was showing Mouser stock |
+| Q201 | No stock, end of life | FCPF11N60F, see below |
+| Q305, Q308, Q405, Q408 | STU9HN65M2 is end of life; 709 left | Buy now, or change to STU7N60M2 (2,824 in stock, same package). Not tried in this circuit |
+| C208 | UPM2W100MHD is end of life; 4,573 left | Keep for now. UCY2W100MPD is current, but needs a 5 mm pitch footprint |
+| Off-board LED | LXH387USBD-150 is obsolete | Choose another |
+| R302/R402 and RV301/RV401 | The BoM lists both, but only one of each pair should be fitted (#138) | Now noted in the spreadsheet. Mark it on the schematic too |
+| R213 | "TBD" in the schematic | Give it a value or mark it DNP |
 
-## Changes for ratings
+## Rating changes, for the rev 3 layout
+
+All of these are in stock. They are not applied yet, because they change a value or footprint.
 
 | Ref | Proposed | Why |
 |---|---|---|
-| R208 | PR02000202209JR500 (22R 2 W) | Issue #6. 10 mm body, so it needs a longer footprint |
-| R209 | PR02000201009JR500 (10R 2 W) | To match. Confirm the part number |
-| R206, R207 | 1k MBB02070C1001FRP | Issue #6. Already on the BoM |
-| C205 | 500LXW47MEFR18X25 (500 V) | Same footprint, 27 mm tall |
-| R202, R210 | VR37000001004JA100, VR37000003303JA100 | High-voltage type. 10 mm body, so they need a longer footprint |
+| R208 | PR02000202209JR500 (22R 2 W) | Issue #6. Needs a longer footprint |
+| R209 | PR02000201009JR500 (10R 2 W) | To match |
+| R206, R207 | 1k, MBB02070C1001FRP00 | Issue #6 |
+| C205 | 500LXW47MEFR18X25 (500 V) | More voltage margin, same footprint |
+| R202 | HVR3700001004FR500 | High-voltage type. Needs a longer footprint |
+| R210 | VR37000003303JA100 | High-voltage type. Needs a longer footprint |
 
-## Listed as active
+## Q201: the alternative FET
 
-EST477M100AN5AA, 228CKS025M, EEU-EE2W470S, UF4007, Bourns 3339P trimmers and CL-140. Parts not mentioned in this document were not checked.
+Updated on 19 December 2026 after reading the [diyAudio build thread](https://www.diyaudio.com/community/threads/stereo-el34-baby-huey-build-log-an-engineers-baby-huey.383564/) from a paraphrased summary. Check the original posts before relying on a detail.
 
-## Sheet corrections
+**Suggestion: FCPF11N60F, with C208 left at 10u.** Pete Millett suggested it in post #219. In #226 Eliad fitted it with a new D209, new resistors and a bigger heatsink, and it survived a fast off-and-on restart. It is an isolated package, so it needs no insulating kit. Mouser had 260 on 19 December 2026, and onsemi lists it as active. Its safe operating area has not been checked here.
 
-Already made in the CSV:
+### What builders found
 
-- 220k 2W: FMF200FTE52-220K, to match the schematic.
-- R323 and R423: 22k only. The 33k and 39k lines are removed.
+| FET | Result | Posts |
+|---|---|---|
+| FQPF8N60C (original) | Still working in Tristan's amp, with the original R208, when #92 was written | #92 |
+| STF5N62K3 | Failed repeatedly, with R208 and D209 damaged | #63-#99 |
+| SPP17N80C3 | One still working (#223). One failed after a fast restart, with R208 and D209 burnt | #121, #213-#215, #223 |
+| FCPF11N60F | Working, and survived a fast restart. One build, early days | #226 |
+| No FET: 1 H 300 mA choke instead | Worked, with low hum | #108, #221 |
 
-Still to do:
+### Why switch-on is hard on it
 
-- R213 is "TBD" in the schematic and not on the BoM. Give it a value or mark it DNP.
+While C210, C307 and C407 charge, Q201 has high voltage across it and carries high current. After a quick off-and-on the valves are still hot and draw current at once, so it lasts longer.
 
-## Q201: choosing the alternative FET
+A simulation, assuming the valves draw 210 mA at 360 V, settles at 359 V. Post #103 measured 357 V with Q201 bypassed.
 
-A rough simulation of switch-on, with the valves cold and C205 already charged to 430 V:
-
-| | Peak power in Q201 | Peak current | Time above 25 W |
+| C208 = 10u, R208 = 22R | Peak power in Q201 | Total heat | Time above 25 W |
 |---|---|---|---|
-| C208 = 10u (now) | about 104 W | 257 mA | 170 ms |
-| C208 = 47u | about 24 W | 57 mA | none |
+| Cold start | 65 W | 10 J | 140 ms |
+| Restart after 1.5 s | 68 W | 20 J | 220 ms |
+| Restart after 4 s | 78 W | 22 J | 240 ms |
 
-About 13 J ends up as heat in Q201 either way. A larger C208 spreads it over a longer time.
+The datasheet thermal figures alone don't predict the SPP17N80C3 failure, so thermal resistance is not enough to choose by. The exact cause was not proved in the thread.
 
-- **Choose on safe operating area (SOA) and heat handling, not just voltage.** FQPF8N60C is 2.6 C/W junction to case.
-- **onsemi's suggested replacement, FCPF600N65S3R0L-F154, is a smaller switching part.** Check its SOA curve before using it here.
-- **SPP17N80C3** (issue #7) is a much bigger device, rated 208 W or more at the case, so it looks better suited. Two cautions:
-  - It is marked "not recommended for new designs".
-  - Its tab is probably live, so it needs insulating and more heatsink clearance.
-- **A larger C208 is worth considering, with R206 at 1k.** R206 limits the current C208 can push into D209 and the gate if B+ is shorted. It would need an 18 mm footprint, and B+ would rise more slowly.
+### Earlier suggestion withdrawn
 
-To settle once the forum posts are available.
+This document previously suggested SPA17N80C3 with C208 at 47u. Don't use it:
+
+- It is the same silicon family as the SPP17N80C3 that failed, in a package that sheds heat less well.
+- C208 at 47u lowers the peak (about 28 W), but doubles the heat after a fast restart (about 38 J). Pete Millett advises a **short** gate delay, no more than about 20 ms (#219).
+- Nobody in the thread reports trying it.
+
+### Parts around Q201
+
+- **R208: 22R, 2 W.** It dissipates about 0.6 W at the 160 mA measured in #103, and about 1 W at the 210 mA worked out in #188. The original was 0.6 W. Don't reduce its value: it limits the switch-on current.
+- **R206: 1k**, as issue #6. If B+ is shorted, C208 discharges through R206 and D209. At 100R that is about 4 A through a 0.5 W zener; at 1k it is about 0.4 A. Both values ran normally (#130), though 100R gave a shorter hum at switch-on (#165).
+- **If Q201 fails, replace Q201, D209 and R208 together.** An open D209 leaves the new FET's gate unprotected.
+- **Heatsink:** both SPP17N80C3 and FCPF11N60F builders fitted a larger one. Allow room for it.
+- **Avoid quick off-and-on.** Let the valves cool for a minute or so first.
+
+Datasheets: [SPP17N80C3 and SPA17N80C3](https://www.infineon.com/dgdl/Infineon-SPP_A17N80C3-DS-v02_07-en.pdf), [FCPF11N60F](https://www.onsemi.com/products/discrete-power-modules/mosfets/fcpf11n60f), [WIMA MKP 10](https://www.wima.de/wp-content/uploads/media/e_WIMA_MKP_10.pdf).

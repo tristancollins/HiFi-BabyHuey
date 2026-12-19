@@ -36,8 +36,9 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 
 ### [Issue #7](https://github.com/tristancollins/HiFi-BabyHuey/issues/7): alternate MOSFET
 
-- [ ] Add SPP17N80C3 as the alternative to Q201, on the schematic and BoM.
-- [ ] Add an insulating pad and shouldered bush to the BoM. Confirm from the datasheet that its tab is the drain (expected): if so, an uninsulated one puts about 430 V on the heatsink.
+- [ ] Add FCPF11N60F as the alternative to Q201, on the schematic and BoM. It replaces SPP17N80C3, which failed in one build after a fast restart. Reasons: [bom-review.md](bom-review.md).
+- [ ] Allow room for a larger heatsink on Q201.
+- [ ] Note on the schematic that SPP17N80C3, or any other part with a metal tab, needs an insulating pad and shouldered bush: the tab is live, at about 430 V.
 - [ ] Correct the schematic note saying no isolation is needed. It only applies to the fully encapsulated parts.
 - [ ] Fix the heatsink pad clearance above before closing this issue.
 
@@ -49,12 +50,14 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 
 ### BoM tidy-up
 
-- [ ] C206 row: "proper part number" UPW2C100MPD looks like a 10u part, but the row is 47u. It probably belongs to C209.
-- [ ] 470r trimmers: 3 needed (RV201, RV302, RV402), but the Mouser sheet has 2. The listed part (3339P-1-501LF) is 500R.
-- [ ] 100r: 10 on the main sheet, 12 on the Mouser sheet.
-- [ ] R323, R423: three values listed (22k, 33k, 39k). Keep the chosen one.
+- [ ] R302/R402 and RV301/RV401: mark as alternatives. One builder fitted both.
+- [ ] D301, D302, D401, D402: mark the polarity clearly, and note that they must be red. One builder fitted them reversed, and blue ones upset the current source.
+- [x] C206 row: "proper part number" UPW2C100MPD looks like a 10u part, but the row is 47u. It probably belongs to C209.
+- [x] 470r trimmers: 3 needed (RV201, RV302, RV402), but the Mouser sheet has 2. The listed part (3339P-1-501LF) is 500R.
+- [x] 100r: 10 on the main sheet, 12 on the Mouser sheet.
+- [x] R323, R423: 22k is the default. 33k and 39k are alternatives; fit one value.
 - [ ] C302, C303, C402, C403 and J112, J113: resolve the "change footprint" and "check footprint" notes.
-- [ ] Check stock and lifecycle of every part, especially Q201, Q202 and the 2N5551s.
+- [x] Check stock and lifecycle of every part, especially Q201, Q202 and the 2N5551s.
 - [ ] Regenerate the spreadsheet and `bom/ibom.html` from the final design.
 
 ### Circuit additions
@@ -65,6 +68,8 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 - [ ] Optional (DNP) small RF capacitor at each input.
 
 ## 3. Layout
+
+**Keep the heater tracks as they are.** Heater- runs along the top with Heater+ directly below it on the bottom, for most of its length. Don't move or thin them, and lock them before running KiCad's track clean-up.
 
 Trial and suggested rules for using vias: [via-routing.md](via-routing.md).
 

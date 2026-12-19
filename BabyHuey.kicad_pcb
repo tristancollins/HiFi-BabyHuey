@@ -12490,7 +12490,7 @@
 				)
 			)
 		)
-		(property "mpn" "5441537"
+		(property "mpn" "1935161"
 			(at 369.984 116.84 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12957,7 +12957,7 @@
 				)
 			)
 		)
-		(property "mpn" "5441537"
+		(property "mpn" "1935161"
 			(at 471.424 116.84 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13424,7 +13424,7 @@
 				)
 			)
 		)
-		(property "mpn" "5441537"
+		(property "mpn" "1935161"
 			(at 395.224 116.84 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13891,7 +13891,7 @@
 				)
 			)
 		)
-		(property "mpn" "5441537"
+		(property "mpn" "1935161"
 			(at 420.624 116.84 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14358,7 +14358,7 @@
 				)
 			)
 		)
-		(property "mpn" "5441537"
+		(property "mpn" "1935161"
 			(at 445.516 116.84 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14825,7 +14825,7 @@
 				)
 			)
 		)
-		(property "mpn" "5441537"
+		(property "mpn" "1935161"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15292,7 +15292,7 @@
 				)
 			)
 		)
-		(property "mpn" "5441537"
+		(property "mpn" "1935161"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15759,7 +15759,7 @@
 				)
 			)
 		)
-		(property "mpn" "5441537"
+		(property "mpn" "1935161"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21363,7 +21363,7 @@
 				)
 			)
 		)
-		(property "mpn" "MBB02070C1001FRP"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at -77.724 260.096 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22723,7 +22723,7 @@
 				)
 			)
 		)
-		(property "mpn" "MBB02070C1001FRP"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 203.711254 66.060242 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22995,7 +22995,7 @@
 				)
 			)
 		)
-		(property "mpn" "MBB02070C1001FRP"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 333.792718 12.178529 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23811,7 +23811,7 @@
 				)
 			)
 		)
-		(property "mpn" "5083NW1K000J"
+		(property "mpn" "PR02000201001JR500"
 			(at 155.448 126.492 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24083,7 +24083,7 @@
 				)
 			)
 		)
-		(property "mpn" "5083NW1K000J"
+		(property "mpn" "PR02000201001JR500"
 			(at 266.7 137.16 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25702,7 +25702,7 @@
 				)
 			)
 		)
-		(property "mpn" "MBB02070C1001FRP"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 125.984 463.804 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25974,7 +25974,7 @@
 				)
 			)
 		)
-		(property "mpn" "MBB02070C1001FRP"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26790,7 +26790,7 @@
 				)
 			)
 		)
-		(property "mpn" "MBB02070C1001FRP"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 418.912 -163.388 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27062,7 +27062,7 @@
 				)
 			)
 		)
-		(property "mpn" "MBB02070C1001FRP"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 177.038 412.242 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30598,7 +30598,7 @@
 				)
 			)
 		)
-		(property "mpn" "5083NW47K00JA100"
+		(property "mpn" "PR02000204702JR500"
 			(at 427.675 -119.065 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30870,7 +30870,7 @@
 				)
 			)
 		)
-		(property "mpn" "5083NW47K00JA100"
+		(property "mpn" "PR02000204702JR500"
 			(at 453.898 -221.234 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31142,7 +31142,7 @@
 				)
 			)
 		)
-		(property "mpn" "MBB02070C1001FRP"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 554.99296 -79.445611 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -31414,7 +31414,7 @@
 				)
 			)
 		)
-		(property "mpn" "MBB02070C1001FRP"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 681.110421 -131.685174 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -32230,7 +32230,7 @@
 				)
 			)
 		)
-		(property "mpn" "5083NW1K000J"
+		(property "mpn" "PR02000201001JR500"
 			(at 673.74 137.16 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -33046,7 +33046,7 @@
 				)
 			)
 		)
-		(property "mpn" "MBB02070C1001FRP"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 215.392 40.132 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -52999,7 +52999,7 @@
 				)
 			)
 		)
-		(property "mpn" "UPS2C470MHD1TO"
+		(property "mpn" "EEU-EE2C470"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -55504,7 +55504,7 @@
 				)
 			)
 		)
-		(property "mpn" "MKP10-.226305P22"
+		(property "mpn" "MKP1J032205F00JYSD"
 			(at 213.68 493.08 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -55736,7 +55736,7 @@
 				)
 			)
 		)
-		(property "mpn" "MKP10-.226305P22"
+		(property "mpn" "MKP1J032205F00JYSD"
 			(at 144.592 423.992 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -55968,7 +55968,7 @@
 				)
 			)
 		)
-		(property "mpn" "UPS2C470MHD1TO"
+		(property "mpn" "EEU-EE2C470"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -58473,7 +58473,7 @@
 				)
 			)
 		)
-		(property "mpn" "UPS2C470MHD1TO"
+		(property "mpn" "EEU-EE2C470"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -77195,7 +77195,7 @@
 				)
 			)
 		)
-		(property "mpn" "MKP10-.226305P22"
+		(property "mpn" "MKP1J032205F00JYSD"
 			(at -58.928 220.472 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -77427,7 +77427,7 @@
 				)
 			)
 		)
-		(property "mpn" "MKP10-.226305P22"
+		(property "mpn" "MKP1J032205F00JYSD"
 			(at 10.16 289.56 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -78015,7 +78015,7 @@
 				)
 			)
 		)
-		(property "mpn" "5083NW47K00JA100"
+		(property "mpn" "PR02000204702JR500"
 			(at 224.155 84.455 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -78526,7 +78526,7 @@
 				)
 			)
 		)
-		(property "mpn" "MBB02070C1001FRP"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -81708,7 +81708,7 @@
 				)
 			)
 		)
-		(property "mpn" "UPS2C470MHD1TO"
+		(property "mpn" "EEU-EE2C470"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -85373,7 +85373,7 @@
 				)
 			)
 		)
-		(property "mpn" "UVR1E470MDD1TD"
+		(property "mpn" "EEU-FR1E470"
 			(at 227.011112 31.939112 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -86738,7 +86738,7 @@
 				)
 			)
 		)
-		(property "mpn" "UPS2C470MHD1TO"
+		(property "mpn" "EEU-EE2C470"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -92438,7 +92438,7 @@
 				)
 			)
 		)
-		(property "mpn" "UPS2C470MHD1TO"
+		(property "mpn" "EEU-EE2C470"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -95571,7 +95571,7 @@
 				)
 			)
 		)
-		(property "mpn" "UVR1E470MDD1TD"
+		(property "mpn" "EEU-FR1E470"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -102424,7 +102424,7 @@
 				)
 			)
 		)
-		(property "mpn" "517D106M160CC6AE3"
+		(property "mpn" "UCS2C100MPD"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -115440,7 +115440,7 @@
 				)
 			)
 		)
-		(property "mpn" "MBB02070C1001FRP"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at -26.416 208.788 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -115712,7 +115712,7 @@
 				)
 			)
 		)
-		(property "mpn" "5083NW47K00JA100"
+		(property "mpn" "PR02000204702JR500"
 			(at 250.444 -17.78 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -117768,7 +117768,7 @@
 				)
 			)
 		)
-		(property "mpn" "5441537"
+		(property "mpn" "1935161"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -118766,7 +118766,7 @@
 				)
 			)
 		)
-		(property "mpn" "5441537"
+		(property "mpn" "1935161"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -119233,7 +119233,7 @@
 				)
 			)
 		)
-		(property "mpn" "5083NW1K000J"
+		(property "mpn" "PR02000201001JR500"
 			(at 561.34 126.492 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -119777,7 +119777,7 @@
 				)
 			)
 		)
-		(property "mpn" "UVR1E470MDD1TD"
+		(property "mpn" "EEU-FR1E470"
 			(at 430.784 -171.704 0)
 			(unlocked yes)
 			(layer "F.Fab")
