@@ -73,6 +73,8 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 
 Trial and suggested rules for using vias: [via-routing.md](via-routing.md).
 
+A full re-route to review: [layout-trial.md](layout-trial.md).
+
 In order of expected benefit:
 
 - [ ] Run D205's ground end straight to C202's ground pin. Its charging current now shares the plane between the two inputs.
