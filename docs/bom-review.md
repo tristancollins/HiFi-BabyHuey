@@ -22,7 +22,7 @@ These keep the same value and footprint. They are updated in `BabyHuey.xlsx`, th
 Also in the spreadsheet:
 
 - Replaced part numbers are kept in the Notes column.
-- The parts not fitted (C301, C401, R301, R401) and the undecided R213 are listed again at the bottom. They were in the first BoMs in 2021.
+- The parts not fitted (C301, C401, R301, R401) and R213 are listed again at the bottom. R213 stays "TBD" on purpose: it sets the panel LED brightness, chosen at build time with a trimmer to match the preamp. They were in the first BoMs in 2021.
 - R323/R423: 22k, 33k and 39k are alternatives for the shunt feedback. Fit one value; 22k is the default and 33k has also been used (#125, #165).
 - `Mouser` sheet: 100r is now 10 and the 500R trimmer is now 3, to match the board.
 
@@ -33,9 +33,7 @@ Also in the spreadsheet:
 | Q201 | No stock, end of life | Use FCPF11N60F, with a taller heatsink. See below |
 | Q305, Q308, Q405, Q408 | STU9HN65M2 is end of life; 709 left | Keep it while it lasts. The alternative is STU7N60M2 (2,824 in stock), see below |
 | C208 | UPM2W100MHD is end of life; 4,573 left | Keep for now. UCY2W100MPD is current, but needs a 5 mm pitch footprint |
-| Off-board LED | LXH387USBD-150 is obsolete | Choose another |
 | R302/R402 and RV301/RV401 | The BoM lists both, but only one of each pair should be fitted (#138) | Now noted in the spreadsheet. The schematic already says "Populate only one" |
-| R213 | "TBD" in the schematic | Give it a value or mark it DNP |
 
 ### STU7N60M2 instead of STU9HN65M2
 

@@ -3249,6 +3249,17 @@
 		)
 		(uuid "73df49b5-3217-4205-a971-8515ae52f250")
 	)
+	(text "LEDs: RED only\n(they set the current)\nLong lead (+) to\nthe round pad"
+		(exclude_from_sim no)
+		(at 57.785 171.45 0)
+		(effects
+			(font
+				(size 0.9906 0.9906)
+			)
+			(justify left top)
+		)
+		(uuid "af66d576-2b07-4ed2-b37a-7fec21dc174f")
+	)
 	(text "123.7V/47k = 2.6mA"
 		(exclude_from_sim no)
 		(at 52.578 145.796 0)
