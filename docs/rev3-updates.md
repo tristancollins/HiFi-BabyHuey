@@ -75,6 +75,8 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 
 Trial and suggested rules for using vias: [via-routing.md](via-routing.md).
 
+Scripts for the checks and models used here (DRC/ERC comparison, Gerber clearance, net plots, ground-noise and switch-on models, Mouser lookups): [tools/](../tools/README.md).
+
 A full re-route to review: [layout-trial.md](layout-trial.md).
 
 In order of expected benefit:
