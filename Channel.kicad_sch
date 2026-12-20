@@ -3697,13 +3697,23 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 71.755) (xy 109.22 86.36)
+			(xy 109.22 71.755) (xy 109.22 74.295)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "05d3e08e-e1f9-46cf-93d0-836d1306d03a")
+		(uuid "ace49367-6c65-479f-a0f5-16947f0d55ed")
+	)
+	(wire
+		(pts
+			(xy 109.22 74.295) (xy 109.22 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55b384d7-2e32-4328-ba54-2b8a80825561")
 	)
 	(wire
 		(pts
@@ -3827,13 +3837,23 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 86.36) (xy 109.22 100.33)
+			(xy 109.22 86.36) (xy 109.22 97.79)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1c052668-6749-425a-9a77-35f046c8aa39")
+		(uuid "5524bf01-d9a5-447f-88eb-22fbf15716da")
+	)
+	(wire
+		(pts
+			(xy 109.22 97.79) (xy 109.22 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13ef8664-0b75-49f7-b224-1cf6ae712e33")
 	)
 	(wire
 		(pts
@@ -5803,6 +5823,280 @@
 			(justify right)
 		)
 		(uuid "ffa442c7-cbef-461f-8613-c211201cec06")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 111.76 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f9941347-976e-4459-97e0-12b40e880629")
+		(property "Reference" "R335"
+			(at 114.3 68.58 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				
+			)
+		)
+		(property "Value" "1Meg"
+			(at 116.2 68.58 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 109.982 68.58 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 111.76 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mpn" "MF0207FRE52-1M"
+			(at 111.76 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3179a65c-c3af-40de-9c61-f48c0f8a00c7")
+		)
+		(pin "2"
+			(uuid "e114f735-0df4-4447-9db2-23c5a47b8366")
+		)
+		(instances
+			(project "BabyHuey"
+				(path "/16bd6381-8ac0-4bf2-9dce-ecc20c724b8d/00000000-0000-0000-0000-0000607b2d39"
+					(reference "R335")
+					(unit 1)
+				)
+				(path "/16bd6381-8ac0-4bf2-9dce-ecc20c724b8d/00000000-0000-0000-0000-0000608d8459"
+					(reference "R435")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 111.76 103.505 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ec35445b-7113-4d7b-98fe-4a4ec516b845")
+		(property "Reference" "R336"
+			(at 114.3 103.505 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				
+			)
+		)
+		(property "Value" "1Meg"
+			(at 116.2 103.505 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 109.982 103.505 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 103.505 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 111.76 103.505 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mpn" "MF0207FRE52-1M"
+			(at 111.76 103.505 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "39ca0ca7-23ea-4da5-91da-57ccfedaaa19")
+		)
+		(pin "2"
+			(uuid "b9f4274c-fee6-4484-98d4-014769942415")
+		)
+		(instances
+			(project "BabyHuey"
+				(path "/16bd6381-8ac0-4bf2-9dce-ecc20c724b8d/00000000-0000-0000-0000-0000607b2d39"
+					(reference "R336")
+					(unit 1)
+				)
+				(path "/16bd6381-8ac0-4bf2-9dce-ecc20c724b8d/00000000-0000-0000-0000-0000608d8459"
+					(reference "R436")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 103.505 64.77) (xy 111.76 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "598063ee-f7d3-4a05-89da-664d2f889645")
+	)
+	(wire
+		(pts
+			(xy 111.76 72.39) (xy 111.76 74.295)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d78df36-d4d4-4469-944b-04d3b217d895")
+	)
+	(wire
+		(pts
+			(xy 111.76 74.295) (xy 109.22 74.295)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ad41a70-2314-4210-b2f8-d730bef6e251")
+	)
+	(wire
+		(pts
+			(xy 103.505 107.315) (xy 111.76 107.315)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a906cb89-e75e-40f1-916a-f3435d976a28")
+	)
+	(wire
+		(pts
+			(xy 111.76 99.695) (xy 111.76 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61806b60-0563-49e1-8056-044833910d66")
+	)
+	(wire
+		(pts
+			(xy 111.76 97.79) (xy 109.22 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55eec0a3-6564-40db-9359-ec9f053d9260")
+	)
+	(junction
+		(at 103.505 64.77)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fc1a7dd9-9cb2-49ce-849c-7fb7d6a5444d")
+	)
+	(junction
+		(at 109.22 74.295)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "91d21881-faa4-4263-893a-38be550cf68a")
+	)
+	(junction
+		(at 103.505 107.315)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "543f99f6-0f2e-4b51-a112-0afbda273ca5")
+	)
+	(junction
+		(at 109.22 97.79)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fe3ca418-7427-4aab-9761-4a7dccd92b22")
 	)
 	(symbol
 		(lib_id "BabyHuey_TC:EL34")
