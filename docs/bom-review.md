@@ -114,8 +114,56 @@ The datasheet thermal figures alone don't predict the SPP17N80C3 failure, so the
 This document previously suggested SPA17N80C3 with C208 at 47u. Don't use it:
 
 - It is the same silicon family as the SPP17N80C3 that failed, in a package that sheds heat less well.
-- C208 at 47u lowers the peak (about 28 W), but doubles the heat after a fast restart (about 38 J). Pete Millett advises a **short** gate delay, no more than about 20 ms (#219).
+- C208 at 47u lowers the peak (about 28 W), but doubles the heat after a fast restart (about 38 J). Pete Millett advises a **short** gate delay, no more than about 20 ms (#219). See [Q201 history](#q201-history).
 - Nobody in the thread reports trying it.
+
+### Q201 history
+
+**How we got here.** The Baby Huey copied the capacitance multiplier ripple filter from Pete Millett's designs, with his FET, FQPF8N60C. It is now end of life, and listings from marketplace sellers are often fakes. Builders tried substitutes from 2024 onwards. Some failed, all at switch-on or after a quick off-and-on, and usually took R208 and D209 with them (see the table above).
+
+**Pete Millett's reply, post #219** ([original](https://www.diyaudio.com/community/threads/stereo-el34-baby-huey-build-log-an-engineers-baby-huey.383564/post-8207180)). In summary:
+
+- At switch-on the source is at 0 V and the drain at the full unloaded supply voltage. Some MOSFETs go outside their safe operating area (SOA) then.
+- SPP17N80C3 "doesn't look much worse than the R6004JNXC7G" that he used in his EL84 amp, where B+ is lower.
+- "The old FQPF8N60A had a much better SOA... 1A 10mS was like 500V, compared to the new ones that are closer to 100V." So a new FQPF8N60C may not be as tough as the parts these designs were proved with.
+- Most small FET datasheets don't show the SOA in this region. IXYS make some with an extended SOA. He found FCPF11N60F "looks promising". His link was to the [FCP16N60 datasheet](https://www.onsemi.com/pdf/datasheet/fcp16n60-d.pdf), a related part; the FCPF11N60F has [its own](https://www.onsemi.com/pdf/datasheet/fcpf11n60f-d.pdf).
+- A 1000 V or 1200 V FET usually has a wider SOA, though not always by as much as you'd expect.
+- Limit the current at switch-on. He noted the board already has an inrush limiter (TH201).
+- The gate time constant should be "just enough for ripple rejection. Probably no more than 20mS". If it is too slow, the FET works in its linear region for longer.
+- Simulate the switch-on in LTspice to see the actual voltage and current.
+- Don't buy semiconductors from China: "at least half are fake and relabeled."
+
+**What Pete uses now.** His 2025 EL84 Engineer's Amp has the same filter ([schematic](http://www.pmillett.com/file_downloads/meamp2_sch.pdf), [BoM](http://www.pmillett.com/file_downloads/meamp2_BOM.pdf)):
+
+| | Baby Huey | Pete's EL84 amp, 2025 |
+|---|---|---|
+| FET | FQPF8N60C | Rohm R6004JNXC7G. His BoM lists STF6N60M2 as the alternative, noting "SOA is limiting factor!" |
+| Supply into the filter | About 430 V | About 320 V |
+| Gate network | R201 22k from the drain, C208 10u, R202 1M: about 0.2 s | 47k from the drain, 22u, 1M: about 1 s |
+| Gate protection | D209, 10 V zener; R206 gate resistor, now 1k | 18 V zener; 1k gate resistor |
+| Source resistor | R208, 22R | None |
+| Switch-on current limit | TH201 | CL-140 thermistor |
+| Heatsink | Not connected | Grounded, so a FET with a metal tab must be insulated |
+
+His older DCPP designs used FQPF8N60C, and FQPF8N60CFT in the 2017 version. His newest valve designs use IXTP08N100D2 FETs, but not in this filter.
+
+**The gate time constant.** Pete's 20 ms advice doesn't match his own EL84 amp, which is about 1 s. The model behind the table above was used to test it. These figures are from the model, with FCPF11N60F and 210 mA of valve current:
+
+| Gate network | Restart after 4 s: peak power | Total heat | FCPF11N60F chip rise | B+ ripple |
+|---|---|---|---|---|
+| C208 10u, about 0.2 s (as built) | 78 W | 20 J | 68 °C | About 1.0 V p-p |
+| C208 2.2u, about 50 ms | 98 W | 16 J | 77 °C | About 1.1 V p-p |
+| C208 1u, about 20 ms | 98 W | 16 J | 76 °C | About 1.4 V p-p |
+
+A faster gate lowers the total heat, but the FET turns on harder and the peak chip temperature goes up. It also filters less ripple. So C208 stays at 10u. This disagrees with Pete's rule of thumb, so treat it as a model result: nothing has been measured.
+
+**Where that leaves Q201:**
+
+- Fit FCPF11N60F, with the tallest heatsink that fits.
+- Avoid quick off-and-on.
+- If Q201 fails, replace it together with D209 and R208.
+- Buy semiconductors only from authorised distributors.
+- If Q201 keeps failing, a 1 H 300 mA choke instead of the filter is the most robust option. It worked in the thread (#108, #221).
 
 ### Parts around Q201
 
