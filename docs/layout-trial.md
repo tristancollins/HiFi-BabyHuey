@@ -18,7 +18,7 @@ Only R426 and D209 have moved, and the circuit is unchanged. The heater tracks o
 4. **PlateA moved away from the input:** 6.4 mm from the input track, up from 3.4 to 3.8 mm.
 5. **Wider supply tracks:** see [Track widths](#track-widths).
 6. **Second ground area on the bottom**, covering the same part of each channel (around C307 and C407) and linked across the middle, below the rectifier tracks. 65 vias join it to the top plane. It lowers the resistance of the supply returns, and is shaped to stay clear of the rectifier ground tracks and the input sockets. It isn't a copy of the top zone, because that would merge with the rectifier ground tracks.
-7. **Ground pulled back from Q201's heatsink:** 2.25 mm. R202's pin is 2.28 mm away, so 2.5 mm would need a part to move.
+7. **Ground pulled back from Q201's heatsink:** 2.25 mm at first; now 2.5 mm, set in the heatsink footprint, with R202 moved 0.25 mm. HS202 uses 1.0 mm.
 8. **R426 moved 2.3 mm towards its socket,** to match R326, R327 and R427. It was further away in the original too.
 9. **Heaters moved away from the EL34 screen pins.** The 2 mm runs shift 0.36 to 0.54 mm sideways at each socket, so the gap to pin 4 is 2.51 mm (was 1.97 to 2.15). Widths and layers are unchanged, and + still runs below −. The gap to the grid pin is now 1.7 mm (was about 2.1).
 10. **New Q201 footprint,** `TO-220F-3_Vertical_MidLegForward2.54mm-TC`. The middle leg (drain) bends 2.54 mm forward, away from the heatsink, so the pins are 1.69 mm apart instead of 0.64. D209 moves 2.3 mm to keep clear. The outer pins and heatsink haven't moved.

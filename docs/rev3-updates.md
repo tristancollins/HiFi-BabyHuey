@@ -22,7 +22,7 @@ Still planned (a sketch, not final routing):
   - [x] Re-assign the 30 stale `LV` and 5 stale `Safety` rules too.
   - [ ] Name these nets with labels in the schematic, so renaming can't break the rules again.
   - [x] Refill zones. Confirmed 2.5 mm from ground at D201, D202, TH201, C205, R201, R206, R208 and Q201.
-- [ ] **Heatsink pads to ground:** 0.25 mm in Dec 2023, 0.51 mm in Jan 2022. Increase to 2.5 mm, at least on HS201.
+- [x] **Heatsink pads to ground:** 0.25 mm in Dec 2023, 0.51 mm in Jan 2022. Now 2.5 mm round every heatsink hole in the footprint (`HSE-B20250-040H`), used on HS201. HS202 is set to 1.0 mm on the board: Q202's drain is the LV supply, in the HV class. R202 moved 0.25 mm to clear HS201.
 - [ ] **Keep the Dec 2023 ground loop breaker fix** (R101 in parallel with C101).
 
 ## 2. Schematic and BoM
@@ -42,13 +42,13 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 - [ ] Fit a taller heatsink on Q201. 38 mm (HSE-B20380-040H-01) is the likely one, if it fits the chassis. 50 mm is too tall for Tristan's. Same pins: [options](bom-review.md#parts-around-q201).
 - [x] Note on the schematic that SPP17N80C3, or any other part with a metal tab, needs an insulating pad and shouldered bush: the tab is live, at about 430 V.
 - [x] Correct the schematic note saying no isolation is needed. It only applies to the fully encapsulated parts.
-- [ ] Fix the heatsink pad clearance above before closing this issue.
+- [x] Fix the heatsink pad clearance above before closing this issue.
 
 ### Ratings
 
 - [x] C205, C210, C307 and C407: 500 V, same size.
 - [x] R202 and R210: high-voltage types. R210 has a longer footprint.
-- [ ] R308, R309, R408, R409 (220k 2W): README history says the BoM part is too big for the footprint. The main sheet still lists 5083NW220K0JA100, but the Mouser sheet lists FMF200FTE52-220K. Pick one and check it fits.
+- [ ] R308, R309, R408, R409 (220k 2W): README history says the original part (5083NW220K0JA100) was too big for the footprint. Both BoM sheets now list Yageo FMF200FTE52-220K. Check it fits the footprint (DIN0414: 11.9 × 4.5 mm body, holes 15.24 mm apart), against a real part or Yageo's drawing.
 
 ### BoM tidy-up
 
@@ -58,7 +58,7 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 - [x] 470r trimmers: 3 needed (RV201, RV302, RV402), but the Mouser sheet has 2. The listed part (3339P-1-501LF) is 500R.
 - [x] 100r: 10 on the main sheet, 12 on the Mouser sheet.
 - [x] R323, R423: 22k is the default. 33k and 39k are alternatives; fit one value.
-- [ ] C302, C303, C402, C403 and J112, J113: resolve the "change footprint" and "check footprint" notes.
+- [ ] J112, J113: resolve the "check footprint" note. The BoM part, TE 282838-6, is a 6-way block; check its pitch and pin size against the footprint (10 mm pitch), and note that TE lists it as not currently available. C302, C303, C402, C403: done, the size was checked and fits.
 - [x] Check stock and lifecycle of every part, especially Q201, Q202 and the 2N5551s.
 - [ ] Regenerate the spreadsheet and `bom/ibom.html` from the final design.
 
@@ -79,10 +79,10 @@ A full re-route to review: [layout-trial.md](layout-trial.md).
 
 In order of expected benefit:
 
-- [ ] Run D205's ground end straight to C202's ground pin. Its charging current now shares the plane between the two inputs.
-- [ ] Run D207's ground end straight to C204's ground pin.
-- [ ] Move channel 2's B+out track to the bottom layer where possible. It cuts a 77 mm slot in the ground plane.
-- [ ] Move channel 1's B+A track to the bottom layer, as in channel 2. It cuts 154 mm through the plane and isolates the corner around U302.
+- [x] Run D205's ground end straight to C202's ground pin. Done: a 2 mm bottom-layer track, 57 mm.
+- [x] Run D207's ground end straight to C204's ground pin. Done: a 2 mm bottom-layer track, 45 mm.
+- [x] Move channel 2's B+out track to the bottom layer where possible. Done: all on the bottom apart from short stubs.
+- [x] Move channel 1's B+A track to the bottom layer, as in channel 2. Done. Channel 1's B+out still has 39 mm on top along the top edge, away from the input stage.
 - [ ] Extend the ground plane under the input and feedback tracks (now 22-63% covered), and add a stitched bottom pour around each input stage, with full HV clearance.
 - [ ] Re-route PlateA away from R306/R406 and the input grids.
 - [x] EL34 sockets: increase heater to screen-pin spacing from 2.0-2.2 mm to 2.5 mm. Done on `layout-trial`.
