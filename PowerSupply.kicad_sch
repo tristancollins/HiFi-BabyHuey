@@ -2055,6 +2055,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "* HS201 (Q201): the taller the better, if the chassis allows\n- 25 mm: HSE-B20250-040H\n- 38 mm: HSE-B20380-040H-01\n- 50 mm: HSE-B20500-040H\n- all have the same pins. Avoid quick off-and-on"
+		(exclude_from_sim no)
+		(at 219.075 33.5 0)
+		(effects
+			(font
+				(size 0.9906 0.9906)
+			)
+			(justify left top)
+		)
+		(uuid "0ffbc5b1-cbb1-4656-aa67-3e19a1c6c4bc")
+	)
 	(text "The regulator gives protection to inrush\nMax V across the 22r resistor is V_Z - V_GS = 10 - 4 = 6\nMax current is 6/22 = 270mA"
 		(exclude_from_sim no)
 		(at 219.075 29.845 0)
@@ -2099,7 +2110,7 @@
 		)
 		(uuid "2d617fad-47fe-4db9-836a-4bceb9c31c3b")
 	)
-	(text "* Both FETs are encapsulated in plastic\n- no isolation pad / shoulders needed\n- use heat transfer pad / paste"
+	(text "* Q201, Q202: fully moulded (TO-220F) parts only\n- no insulating kit needed, use heat transfer pad / paste\n- a metal-tab part MUST have an insulating pad and bush\n* Q201 alternative: FCPF11N60F (moulded)"
 		(exclude_from_sim no)
 		(at 219.075 22.225 0)
 		(effects
@@ -4233,7 +4244,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100r"
+		(property "Value" "1k"
 			(at 125.222 44.323 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4276,7 +4287,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-100R"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 127 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -4414,7 +4425,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47u 450V"
+		(property "Value" "47u 500V"
 			(at 148.1328 45.593 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4457,7 +4468,7 @@
 				)
 			)
 		)
-		(property "mpn" "EEU-EE2W470S"
+		(property "mpn" "500LXW47MEFR18X25"
 			(at 151.13 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -5136,7 +5147,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100r"
+		(property "Value" "1k"
 			(at 125.222 93.218 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5179,7 +5190,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-100R"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 127 92.075 0)
 			(hide yes)
 			(show_name no)
@@ -7092,7 +7103,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47u 450V"
+		(property "Value" "47u 500V"
 			(at 96.6978 46.228 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7135,7 +7146,7 @@
 				)
 			)
 		)
-		(property "mpn" "EEU-EE2W470S"
+		(property "mpn" "500LXW47MEFR18X25"
 			(at 99.695 45.085 0)
 			(hide yes)
 			(show_name no)

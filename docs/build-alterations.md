@@ -23,10 +23,10 @@ For the first-release board, marked "Jan 2022" on the silkscreen. Changes to the
 
 - [ ] **R206** (100R): change to 1k, per issue #6. It protects D209 if B+ is shorted.
 - [ ] **Avoid quick off-and-on.** Let the valves cool for a minute or so before switching back on. One builder's Q201, D209 and R208 failed after a fast restart.
-- [ ] **Q201 can stay** while it works. If it fails, fit FCPF11N60F and replace D209 and R208 at the same time ([why](bom-review.md)). Buying one as a spare now is sensible.
+- [ ] **Q201 can stay** while it works. If it fails, fit FCPF11N60F, preferably with a taller heatsink, and replace D209 and R208 at the same time ([why](bom-review.md)). Buying one as a spare now is sensible.
 - [ ] **R209 and R207:** consider the same treatment, per issue #6. R209 (10R) carries little current, so this is for robustness.
 - [ ] **C205** (47u 450V): change to 500 V. Estimated at about 443 V with no valves fitted, and more on high mains.
-  - Candidates with the same 18 mm / 7.5 mm footprint: Rubycon 500LXW47MEFR18X25 (25 mm tall) or Nichicon UCY2H470MHD6 (31.5 mm). Check height and stock.
+  - Candidates with the same 18 mm / 7.5 mm footprint: Rubycon 500LXW47MEFR18X25 (25 mm tall, the same as the original) or Nichicon UCY2H470MHD6 (30.5 mm). Check stock.
 - [ ] **R202** (1M): sees about 420 V against a 350 V rating. Use a high-voltage type, or two 499k in series.
 - [ ] **R210** (330k): sees 350-375 V against 350 V, at about 0.4 W. Use a high-voltage type of at least 0.5 W, or two 165k in series.
 - [ ] **Bias trimmers** RV303, RV304, RV403, RV404: add 1M between pin 2 (wiper) and pin 1 (the negative end), under the board. If a wiper goes open, the valve is then biased off instead of running away. Re-check bias afterwards.

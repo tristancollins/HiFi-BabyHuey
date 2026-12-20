@@ -15,7 +15,7 @@ You can do the jobs separately. If time is short, do **job 1** (ground loop brea
 | 3 | R206 | 1k, 0.6 W | |
 | 4 | R207 | 1k, 0.6 W | Optional |
 | 5 | R209 | 10R, 2 W | Optional |
-| 6 | C205 | 47u **500 V**, 105C, 18 mm wide, 7.5 mm pitch | Check the height fits your chassis |
+| 6 | C205 | 47u **500 V**, 105C, 18 mm wide, 7.5 mm pitch, such as 500LXW47MEFR18X25 | That one is 25 mm tall, like the original |
 | 7 | R202 | 1M, high-voltage type (500 V or more) | Or two 499k in series |
 | 8 | R210 | 330k, 0.5 W or more, high-voltage type (500 V or more) | Or two 165k in series |
 | 9 | Four resistors | 1M, 0.25 W or more | Across the bias trimmers |

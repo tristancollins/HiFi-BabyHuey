@@ -31,21 +31,21 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 ### [Issue #6](https://github.com/tristancollins/HiFi-BabyHuey/issues/6): R208 and R206
 
 - [x] R208: 22R 2 W, flameproof, with a longer footprint. Stand it at least 5 mm off the board.
-- [ ] R206: 1k.
+- [x] R206: 1k.
 - [x] R209: 10R 1 W, flameproof, same footprint.
-- [ ] Decide on R207 (1k) to match R206.
+- [x] R207: 1k, to match R206.
 
 ### [Issue #7](https://github.com/tristancollins/HiFi-BabyHuey/issues/7): alternate MOSFET
 
-- [ ] Add FCPF11N60F as the alternative to Q201, on the schematic and BoM. It replaces SPP17N80C3, which failed in one build after a fast restart. Reasons: [bom-review.md](bom-review.md).
-- [ ] Allow room for a larger heatsink on Q201.
-- [ ] Note on the schematic that SPP17N80C3, or any other part with a metal tab, needs an insulating pad and shouldered bush: the tab is live, at about 430 V.
-- [ ] Correct the schematic note saying no isolation is needed. It only applies to the fully encapsulated parts.
+- [x] Add FCPF11N60F as the alternative to Q201, on the schematic and BoM. It replaces SPP17N80C3, which failed in one build after a fast restart. Reasons: [bom-review.md](bom-review.md).
+- [ ] Fit a taller heatsink on Q201. 38 mm (HSE-B20380-040H-01) is the likely one, if it fits the chassis. 50 mm is too tall for Tristan's. Same pins: [options](bom-review.md#parts-around-q201).
+- [x] Note on the schematic that SPP17N80C3, or any other part with a metal tab, needs an insulating pad and shouldered bush: the tab is live, at about 430 V.
+- [x] Correct the schematic note saying no isolation is needed. It only applies to the fully encapsulated parts.
 - [ ] Fix the heatsink pad clearance above before closing this issue.
 
 ### Ratings
 
-- [ ] C205: 500 V. Consider the same part for C210, C307 and C407.
+- [x] C205, C210, C307 and C407: 500 V, same size.
 - [x] R202 and R210: high-voltage types. R210 has a longer footprint.
 - [ ] R308, R309, R408, R409 (220k 2W): README history says the BoM part is too big for the footprint. The main sheet still lists 5083NW220K0JA100, but the Mouser sheet lists FMF200FTE52-220K. Pick one and check it fits.
 
@@ -65,6 +65,7 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 
 - [ ] Resistor from wiper to negative end on RV303, RV304, RV403, RV404 (try 1M), so an open wiper biases the valve off.
 - [ ] HT fuse, and ideally a fuse per output valve.
+- [x] Note STU7N60M2 as the alternative to Q305, Q308, Q405 and Q408 (end of life).
 - [ ] 100n 630V film capacitors beside C307 and C407.
 - [ ] Optional (DNP) small RF capacitor at each input.
 

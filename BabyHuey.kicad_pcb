@@ -6607,7 +6607,7 @@
 				)
 			)
 		)
-		(property "Value" "47u 450V"
+		(property "Value" "47u 500V"
 			(at 3.75 10.25 0)
 			(layer "F.Fab")
 			(uuid "89bc2a9a-0459-4374-90b7-e699bb20f381")
@@ -6640,7 +6640,7 @@
 				)
 			)
 		)
-		(property "mpn" "EEU-EE2W470S"
+		(property "mpn" "500LXW47MEFR18X25"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -46574,7 +46574,7 @@
 				)
 			)
 		)
-		(property "Value" "47u 450V"
+		(property "Value" "47u 500V"
 			(at 3.75 10.25 0)
 			(layer "F.Fab")
 			(uuid "570ee06f-38f1-44a9-ae2b-f08cf56305e0")
@@ -46607,7 +46607,7 @@
 				)
 			)
 		)
-		(property "mpn" "EEU-EE2W470S"
+		(property "mpn" "500LXW47MEFR18X25"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -75507,7 +75507,7 @@
 				)
 			)
 		)
-		(property "Value" "100r"
+		(property "Value" "1k"
 			(at 5.08 2.37 90)
 			(layer "F.Fab")
 			(uuid "0d0df2ac-f3f7-482e-ba7c-5f666b048a62")
@@ -75540,7 +75540,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-100R"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 305.308 -81.788 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -88645,7 +88645,7 @@
 				)
 			)
 		)
-		(property "Value" "47u 450V"
+		(property "Value" "47u 500V"
 			(at 3.75 10.25 0)
 			(layer "F.Fab")
 			(uuid "720f9518-b0d8-4879-8ffc-0a3335e2eb9d")
@@ -88678,7 +88678,7 @@
 				)
 			)
 		)
-		(property "mpn" "EEU-EE2W470S"
+		(property "mpn" "500LXW47MEFR18X25"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -96338,7 +96338,7 @@
 				)
 			)
 		)
-		(property "Value" "47u 450V"
+		(property "Value" "47u 500V"
 			(at 3.75 10.25 90)
 			(layer "F.Fab")
 			(uuid "f57b03a6-125b-453a-8f2a-24b446ebba66")
@@ -96371,7 +96371,7 @@
 				)
 			)
 		)
-		(property "mpn" "EEU-EE2W470S"
+		(property "mpn" "500LXW47MEFR18X25"
 			(at 113.96778 305.64022 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -100433,7 +100433,7 @@
 				)
 			)
 		)
-		(property "Value" "100r"
+		(property "Value" "1k"
 			(at 5.08 2.37 90)
 			(layer "F.Fab")
 			(uuid "4da6302c-cd1f-4909-89d2-621a3bbeb204")
@@ -100466,7 +100466,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-100R"
+		(property "mpn" "MBB02070C1001FRP00"
 			(at 377.19 -80.518 0)
 			(unlocked yes)
 			(layer "F.Fab")

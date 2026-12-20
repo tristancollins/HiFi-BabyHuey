@@ -3282,6 +3282,17 @@
 		)
 		(uuid "869d6302-ae22-478f-9723-3feacbb12eef")
 	)
+	(text "• Q305, Q308 alternative: STU7N60M2 (STU9HN65M2 is end of life).\n  Same pins and package, no other changes expected. Not tried yet"
+		(exclude_from_sim no)
+		(at 219.075 38.5 0)
+		(effects
+			(font
+				(size 0.9906 0.9906)
+			)
+			(justify left top)
+		)
+		(uuid "4ecd0ab1-cdf8-4487-8758-f27c10df5871")
+	)
 	(text "Notes / Questions"
 		(exclude_from_sim no)
 		(at 218.44 17.145 0)
@@ -10490,7 +10501,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47u 450V"
+		(property "Value" "47u 500V"
 			(at 253.1872 133.223 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10533,7 +10544,7 @@
 				)
 			)
 		)
-		(property "mpn" "EEU-EE2W470S"
+		(property "mpn" "500LXW47MEFR18X25"
 			(at 250.19 132.08 0)
 			(hide yes)
 			(show_name no)
