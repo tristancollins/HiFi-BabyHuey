@@ -2,7 +2,7 @@
 
 Stock was checked live through Mouser's API on **18 December 2026**, for one board. Every line is in [mouser-stock.csv](mouser-stock.csv).
 
-**52 of 55 order lines are in stock and current**, counting FCPF11N60F for **Q201**. The original FQPF8N60C has no stock and is end of life.
+**53 of 56 order lines are in stock and current**, counting FCPF11N60F for **Q201**. The original FQPF8N60C has no stock and is end of life.
 
 ## Changed
 
@@ -130,7 +130,7 @@ This document previously suggested SPA17N80C3 with C208 at 47u. Don't use it:
 | HSE-B20380-040H-01 | 38 mm | 440, £0.90 | about 73 °C | about 152 °C |
 | HSE-B20500-040H | 50 mm | 1,759, £1.17 | about 68 °C | about 148 °C |
 
-  There isn't 50 mm of height in Tristan's chassis, so 38 mm is the one to measure for. It has no screw holes, so the FET needs a clip, or a hole drilled. HSE-B20381-035H (38 mm, 5,103 in stock, £1.02) has holes and the same pin spacing, but a different profile: check the FET still lines up before using it.
+  There isn't 50 mm of height in Tristan's chassis, so 38 mm is the one to measure for. It has no screw holes, so the FET needs a clip, or a hole drilled. It is on the BoM as an extra line, to order alongside the 25 mm one. HSE-B20381-035H (38 mm, 5,103 in stock, £1.02) has holes and the same pin spacing, but a different profile: check the FET still lines up before using it.
 - **Avoid quick off-and-on.** Let the valves cool for a minute or so first.
 
 Datasheets: [SPP17N80C3 and SPA17N80C3](https://www.infineon.com/dgdl/Infineon-SPP_A17N80C3-DS-v02_07-en.pdf), [FCPF11N60F](https://www.onsemi.com/products/discrete-power-modules/mosfets/fcpf11n60f), [WIMA MKP 10](https://www.wima.de/wp-content/uploads/media/e_WIMA_MKP_10.pdf).
