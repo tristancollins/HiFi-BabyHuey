@@ -2055,20 +2055,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "* HS201 (Q201): the taller the better, if the chassis allows\n- 25 mm: HSE-B20250-040H\n- 38 mm: HSE-B20380-040H-01\n- 50 mm: HSE-B20500-040H\n- all have the same pins. Avoid quick off-and-on"
-		(exclude_from_sim no)
-		(at 219.075 33.5 0)
-		(effects
-			(font
-				(size 0.9906 0.9906)
-			)
-			(justify left top)
-		)
-		(uuid "0ffbc5b1-cbb1-4656-aa67-3e19a1c6c4bc")
-	)
 	(text "The regulator gives protection to inrush\nMax V across the 22r resistor is V_Z - V_GS = 10 - 4 = 6\nMax current is 6/22 = 270mA"
 		(exclude_from_sim no)
-		(at 219.075 29.845 0)
+		(at 219.202 32.921 0)
 		(effects
 			(font
 				(size 0.9906 0.9906)
@@ -2076,6 +2065,17 @@
 			(justify left bottom)
 		)
 		(uuid "05e45f00-3c6b-4c0c-9ffb-3fe26fcda007")
+	)
+	(text "* HS201 (Q201): the taller the better, if the chassis allows\n- 25 mm: HSE-B20250-040H\n- 38 mm: HSE-B20380-040H-01\n- 50 mm: HSE-B20500-040H\n- all have the same pins. Avoid quick off-and-on"
+		(exclude_from_sim no)
+		(at 219.202 36.576 0)
+		(effects
+			(font
+				(size 0.9906 0.9906)
+			)
+			(justify left top)
+		)
+		(uuid "0ffbc5b1-cbb1-4656-aa67-3e19a1c6c4bc")
 	)
 	(text "Bleeder"
 		(exclude_from_sim no)
@@ -2112,7 +2112,7 @@
 	)
 	(text "* Q201, Q202: fully moulded (TO-220F) parts only\n- no insulating kit needed, use heat transfer pad / paste\n- a metal-tab part MUST have an insulating pad and bush\n* Q201: ORDER FCPF11N60F (moulded), same pins.\n- FQPF8N60C is end of life, and fakes are common"
 		(exclude_from_sim no)
-		(at 219.075 22.225 0)
+		(at 219.202 25.301 0)
 		(effects
 			(font
 				(size 0.9906 0.9906)
