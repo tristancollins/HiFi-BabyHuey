@@ -63,7 +63,7 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 
 ### Circuit additions
 
-- [ ] Resistor from wiper to negative end on RV303, RV304, RV403, RV404 (try 1M), so an open wiper biases the valve off.
+- [x] 1M from wiper to negative end on RV303, RV304, RV403 and RV404 (R335, R336, R435, R436), so an open wiper biases the valve off. Checked on the schematic, not tested on an amp.
 - [ ] HT fuse, and ideally a fuse per output valve.
 - [x] Note STU7N60M2 as the alternative to Q305, Q308, Q405 and Q408 (end of life).
 - [ ] 100n 630V film capacitors beside C307 and C407.
