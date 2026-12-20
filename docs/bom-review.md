@@ -16,7 +16,7 @@ These keep the same value and footprint. They are updated in `BabyHuey.xlsx`, th
 | C302, C303, C402, C403 | MKP10-.226305P22 | MKP1J032205F00JYSD | No stock. Same WIMA range; its size matches the footprint |
 | J101-J106, J108-J111 | 5441537 | 1935161 | End of life. The new part is the one the footprint is named after |
 | 2N5551 (12) | Central | Diotec | Central's was not listed. **Compare the pin order (E-B-C) with the datasheet before soldering** |
-| R308, R309, R408, R409 | 5083NW220K0JA100 | FMF200FTE52-220K | Spreadsheet only; the schematic already had this |
+| R308, R309, R408, R409 | 5083NW220K0JA100, then FMF200FTE52-220K | PR02000202203JR500 (Vishay PR02, Mouser 594-5083NW220K0J) | FMF200 has a 15.5 mm body, too long for the footprint's 15.24 mm hole spacing. PR02 is 10.0 × 3.9 mm max, the same resistor as the original, on a different reel |
 | 1k, 1k 2W and 47k 2W resistors | Distributor codes | Manufacturer part numbers | Same or equivalent parts, now easier to look up |
 
 Also in the spreadsheet:

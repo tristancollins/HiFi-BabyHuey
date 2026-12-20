@@ -25974,7 +25974,7 @@
 				)
 			)
 		)
-		(property "mpn" "FMF200FTE52-220K"
+		(property "mpn" "PR02000202203JR500"
 			(at 451.678 -138.242 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26246,7 +26246,7 @@
 				)
 			)
 		)
-		(property "mpn" "FMF200FTE52-220K"
+		(property "mpn" "PR02000202203JR500"
 			(at 202.377 485.333 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -78977,7 +78977,7 @@
 				)
 			)
 		)
-		(property "mpn" "FMF200FTE52-220K"
+		(property "mpn" "PR02000202203JR500"
 			(at 248.158 65.278 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -115427,7 +115427,7 @@
 				)
 			)
 		)
-		(property "mpn" "FMF200FTE52-220K"
+		(property "mpn" "PR02000202203JR500"
 			(at -1.143 281.813 0)
 			(unlocked yes)
 			(layer "F.Fab")

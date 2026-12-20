@@ -7155,7 +7155,7 @@
 				)
 			)
 		)
-		(property "mpn" "FMF200FTE52-220K"
+		(property "mpn" "PR02000202203JR500"
 			(at 72.39 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -7250,7 +7250,7 @@
 				)
 			)
 		)
-		(property "mpn" "FMF200FTE52-220K"
+		(property "mpn" "PR02000202203JR500"
 			(at 72.39 48.895 0)
 			(hide yes)
 			(show_name no)

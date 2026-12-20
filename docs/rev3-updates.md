@@ -48,7 +48,7 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 
 - [x] C205, C210, C307 and C407: 500 V, same size.
 - [x] R202 and R210: high-voltage types. R210 has a longer footprint.
-- [ ] R308, R309, R408, R409 (220k 2W): README history says the original part (5083NW220K0JA100) was too big for the footprint. Both BoM sheets now list Yageo FMF200FTE52-220K. Check it fits the footprint (DIN0414: 11.9 × 4.5 mm body, holes 15.24 mm apart), against a real part or Yageo's drawing.
+- [x] R308, R309, R408, R409 (220k 2W): now Vishay PR02 (PR02000202203JR500, Mouser 594-5083NW220K0J): 10.0 × 3.9 mm max, 2 W, 500 V, fits the DIN0414 footprint. Yageo FMF200 (15.5 × 5.0 mm) was too long, which explains the 2022 "too big for footprint" note.
 
 ### BoM tidy-up
 
@@ -58,7 +58,7 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 - [x] 470r trimmers: 3 needed (RV201, RV302, RV402), but the Mouser sheet has 2. The listed part (3339P-1-501LF) is 500R.
 - [x] 100r: 10 on the main sheet, 12 on the Mouser sheet.
 - [x] R323, R423: 22k is the default. 33k and 39k are alternatives; fit one value.
-- [ ] J112, J113: resolve the "check footprint" note. The BoM part, TE 282838-6, is a 6-way block; check its pitch and pin size against the footprint (10 mm pitch), and note that TE lists it as not currently available. C302, C303, C402, C403: done, the size was checked and fits.
+- [x] J112, J113: TE 282838-6 is a 6-way block at 10.00 mm pitch, 600-750 V, which matches the footprint. Mouser had 96 in stock on 20 December 2026 (79-day factory lead time). Don't substitute the 10.16 mm Buchanan blocks (e.g. 282843-6). C302, C303, C402, C403: the size was checked and fits.
 - [x] Check stock and lifecycle of every part, especially Q201, Q202 and the 2N5551s.
 - [ ] Regenerate the spreadsheet and `bom/ibom.html` from the final design.
 
