@@ -677,6 +677,63 @@
         "via_diameter": 0.8,
         "via_drill": 0.4,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 2.5,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "VHV_Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 7,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.0,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 1.0,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "HV_Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 8,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.0,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.5,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Ground",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 9,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 2.0,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -742,23 +799,23 @@
         "pattern": "/Channel_2/PlateB"
       },
       {
-        "netclass": "HV",
+        "netclass": "HV_Power",
         "pattern": "/PowerSupply/Driver+"
       },
       {
-        "netclass": "HV",
+        "netclass": "HV_Power",
         "pattern": "/PowerSupply/Driver-"
       },
       {
-        "netclass": "HV",
+        "netclass": "HV_Power",
         "pattern": "/PowerSupply/LV+"
       },
       {
-        "netclass": "HV",
+        "netclass": "HV_Power",
         "pattern": "/PowerSupply/LV-"
       },
       {
-        "netclass": "HV",
+        "netclass": "HV_Power",
         "pattern": "/PowerSupply/LVin"
       },
       {
@@ -990,15 +1047,15 @@
         "pattern": "Net-(J107-Pin_1)"
       },
       {
-        "netclass": "VHV",
+        "netclass": "VHV_Power",
         "pattern": "/B+"
       },
       {
-        "netclass": "VHV",
+        "netclass": "VHV_Power",
         "pattern": "/Channel_1/B+A"
       },
       {
-        "netclass": "VHV",
+        "netclass": "VHV_Power",
         "pattern": "/Channel_1/B+B"
       },
       {
@@ -1010,7 +1067,7 @@
         "pattern": "/Channel_1/B+DriverB"
       },
       {
-        "netclass": "VHV",
+        "netclass": "VHV_Power",
         "pattern": "/Channel_1/B+out"
       },
       {
@@ -1030,11 +1087,11 @@
         "pattern": "/Channel_1/ULB"
       },
       {
-        "netclass": "VHV",
+        "netclass": "VHV_Power",
         "pattern": "/Channel_2/B+A"
       },
       {
-        "netclass": "VHV",
+        "netclass": "VHV_Power",
         "pattern": "/Channel_2/B+B"
       },
       {
@@ -1046,7 +1103,7 @@
         "pattern": "/Channel_2/B+DriverB"
       },
       {
-        "netclass": "VHV",
+        "netclass": "VHV_Power",
         "pattern": "/Channel_2/B+out"
       },
       {
@@ -1066,15 +1123,15 @@
         "pattern": "/Channel_2/ULB"
       },
       {
-        "netclass": "VHV",
+        "netclass": "VHV_Power",
         "pattern": "/PowerSupply/HV+"
       },
       {
-        "netclass": "VHV",
+        "netclass": "VHV_Power",
         "pattern": "/PowerSupply/HV-"
       },
       {
-        "netclass": "VHV",
+        "netclass": "VHV_Power",
         "pattern": "Net-(Q201-D)"
       },
       {
@@ -1082,7 +1139,7 @@
         "pattern": "Net-(C208-Pad1)"
       },
       {
-        "netclass": "VHV",
+        "netclass": "VHV_Power",
         "pattern": "Net-(D201-K)"
       },
       {
@@ -1092,6 +1149,10 @@
       {
         "netclass": "VHV",
         "pattern": "Net-(Q201-S)"
+      },
+      {
+        "netclass": "Ground",
+        "pattern": "GNDA"
       }
     ]
   },

@@ -17,6 +17,7 @@ Still planned (a sketch, not final routing):
 ## 1. Must fix
 
 - [ ] **Restore HV clearances.** KiCad 7 renamed nets, so 39 of the 103 net-class rules matched nothing. The rules are now fixed, and the board has been refilled in KiCad 10. **The Gerbers still have the fault until they are re-exported.**
+- [x] **Default track widths.** New net classes, so a re-drawn track comes out at the width already used: VHV_Power (B+, B+A/B, B+out, HV±, rectifier output, Q201 drain) and HV_Power (LV±, LVin, Driver±) at 1.0 mm, Ground (GNDA) at 2.0 mm. Clearances are unchanged. Four B+ track pieces near R208 stay 0.5 mm, and one Q403 collector piece 0.42 mm: widening them breaks clearance.
   - [x] Put these in `VHV` (2.5 mm): `Net-(Q201-D)`, `Net-(D201-K)`, `Net-(D209-K)`, `Net-(Q201-S)`.
   - [x] Re-assign the 30 stale `LV` and 5 stale `Safety` rules too.
   - [ ] Name these nets with labels in the schematic, so renaming can't break the rules again.
@@ -64,7 +65,7 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 ### Circuit additions
 
 - [x] 1M from wiper to negative end on RV303, RV304, RV403 and RV404 (R335, R336, R435, R436), so an open wiper biases the valve off. Checked on the schematic, not tested on an amp.
-- [ ] HT fuse on the board, next to J101 (per-valve fuses dropped). A vertical holder needs about 10 mm (TR5) to 13 mm (5 × 20 mm) square, against about 25 × 9 mm for horizontal clips, but there is no free spot that size between J101 and the rectifier: J101 or the diodes would have to move. Until then, use an in-line fuse (see build-alterations.md).
+- [x] HT fuse: F101 on the schematic as an off-board part, with the fuse options in a note, and on the BoM (a wire-ended fuse; the panel holder is optional). No on-board holder: there is no room near J101 without moving parts. Per-valve fuses dropped.
 - [x] Note STU7N60M2 as the alternative to Q305, Q308, Q405 and Q408 (end of life).
 - [ ] Optional (DNP) small RF capacitor at each input.
 

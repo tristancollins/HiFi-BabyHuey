@@ -2,7 +2,7 @@
 
 Stock was checked live through Mouser's API on **18 December 2026**, for one board. Every line is in [mouser-stock.csv](mouser-stock.csv).
 
-**53 of 56 order lines are in stock and current**, counting FCPF11N60F for **Q201**. The original FQPF8N60C has no stock and is end of life.
+**54 of 57 order lines are in stock and current**, counting FCPF11N60F for **Q201**. The original FQPF8N60C has no stock and is end of life.
 
 ## Changed
 

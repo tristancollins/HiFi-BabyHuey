@@ -36,7 +36,7 @@ For the first-release board, marked "Jan 2022" on the silkscreen. Changes to the
 - [ ] The mains earth goes straight from the IEC inlet to a chassis bolt, not through J107 and the PCB.
 - [ ] Earth pin to every chassis panel reads well under 1 ohm.
 - [ ] There is a fuse in the mains inlet, of the right rating.
-- [ ] **Add an HT fuse in-line** in the wire from the 275 V winding to J101 (either wire). Nothing else protects the HT winding if a rectifier diode, C205, C210 or Q201 shorts, or an EL34 arcs. Use a time-lag (T) ceramic fuse rated for 500 V AC, such as Littelfuse 0477.500MXP (T500mA, Mouser 576-0477.500MXP). Go to T800mA (0477.800MXP) only if T500mA blows in normal use. The holder must be rated for at least 300 V AC: check its datasheet, as many in-line holders are only 250 V. Fit it on the AC side, not after the rectifier, where it would have to break about 430 V DC.
+- [ ] **Add an HT fuse in-line** (F101 on the schematic) in one of the 275 V wires from the transformer to J101. Nothing else protects the HT winding if a rectifier diode, C205, C210 or Q201 shorts, or an EL34 arcs. Use a wire-ended time-lag ceramic fuse rated for 500 V AC, Littelfuse 0477.500MXEP (T500mA), soldered in series and covered with heatshrink: no holder or panel hole needed. Fit it on the AC side, not after the rectifier, where it would have to break about 430 V DC. Optional, if there is room for a panel hole: a Schurter FEC holder (0031.1631 with cap 0031.1611, 500 V AC) and 0477.500MXP cartridges. Most in-line holders are only rated for 250 V AC, so avoid them.
 - [ ] If Q201 is ever replaced with a part that has a metal tab, insulate it from the heatsink. The heatsink pads are only 0.51 mm from ground on this board.
 
 ## 4. If the hum is still there
