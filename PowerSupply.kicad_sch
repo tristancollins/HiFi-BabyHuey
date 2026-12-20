@@ -2110,7 +2110,7 @@
 		)
 		(uuid "2d617fad-47fe-4db9-836a-4bceb9c31c3b")
 	)
-	(text "* Q201, Q202: fully moulded (TO-220F) parts only\n- no insulating kit needed, use heat transfer pad / paste\n- a metal-tab part MUST have an insulating pad and bush\n* Q201 alternative: FCPF11N60F (moulded)"
+	(text "* Q201, Q202: fully moulded (TO-220F) parts only\n- no insulating kit needed, use heat transfer pad / paste\n- a metal-tab part MUST have an insulating pad and bush\n* Q201: ORDER FCPF11N60F (moulded), same pins.\n- FQPF8N60C is end of life, and fakes are common"
 		(exclude_from_sim no)
 		(at 219.075 22.225 0)
 		(effects

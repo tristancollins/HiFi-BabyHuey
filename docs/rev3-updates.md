@@ -64,7 +64,7 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 ### Circuit additions
 
 - [x] 1M from wiper to negative end on RV303, RV304, RV403 and RV404 (R335, R336, R435, R436), so an open wiper biases the valve off. Checked on the schematic, not tested on an amp.
-- [ ] HT fuse, and ideally a fuse per output valve.
+- [ ] HT fuse on the board, next to J101 (per-valve fuses dropped). A vertical holder needs about 10 mm (TR5) to 13 mm (5 × 20 mm) square, against about 25 × 9 mm for horizontal clips, but there is no free spot that size between J101 and the rectifier: J101 or the diodes would have to move. Until then, use an in-line fuse (see build-alterations.md).
 - [x] Note STU7N60M2 as the alternative to Q305, Q308, Q405 and Q408 (end of life).
 - [ ] Optional (DNP) small RF capacitor at each input.
 
