@@ -201,4 +201,27 @@ A faster gate lowers the total heat, but the FET turns on harder and the peak ch
   There isn't 50 mm of height in Tristan's chassis, so 38 mm is the one to measure for. It has no screw holes, so the FET needs a clip, or a hole drilled. It is on the BoM as an extra line, to order alongside the 25 mm one. HSE-B20381-035H (38 mm, 5,103 in stock, £1.02) has holes and the same pin spacing, but a different profile: check the FET still lines up before using it.
 - **Avoid quick off-and-on.** Let the valves cool for a minute or so first.
 
+### Heatsink height, and the wide alternative
+
+The valve sockets are on the back of the board, so the heatsinks hang down into the chassis. Taking the standoffs as 1/4 inch (6.35 mm, to be confirmed) and the board as 1.6 mm, the board's component side is about 8 mm below the inside of the top panel. Leaving 4 mm below the heatsink:
+
+| Heatsink height | Internal chassis height needed |
+|---|---|
+| 25.4 mm | about 37.5 mm |
+| 38.1 mm | about 50 mm |
+| 50.8 mm | about 63 mm |
+
+If 38 mm doesn't fit, a **wider** 25.4 mm one should cool better than any height of the present profile up to 50 mm. **Not on the board or the BoM: this is an option.**
+
+| | Size (W x D x H) | Rating, natural convection | Heatsink temperature | FCPF11N60F chip, peak |
+|---|---|---|---|---|
+| HSE-B20250-040H (now) | 34.5 x 12 x 25 mm | 15 °C/W | about 87 °C | about 166 °C |
+| HSE-B20380-040H-01 | 34.5 x 12 x 38 mm | 10.1 °C/W | about 73 °C | about 152 °C |
+| Fischer SK 129 25,4 STS | 42 x 25 x 25.4 mm | 6.5 °C/W | about 64 °C | about 143 °C |
+
+- The SK 129 rating is from an RS listing, and another RS page gives 3.5. Check it with Fischer's datasheet. Its temperatures here assume 8.5 °C/W, because heatsinks do worse than their rating at low power. Same 2.8 W, 40 °C air and restart after 4 s as the table above.
+- It has the same 25.4 mm pin spacing, and screw holes at 13.5 and 18.3 mm. [Drawing](https://www.triopak.fi/files/product/Fisher%20Elektronik/SK129-25STS.pdf).
+- Aavid's 529802B02500G (38.1 mm, 3.7 °C/W) and 530002B02500G (63.5 mm, 2.6 °C/W) have nearly the same outline. The library already has a footprint for the 530002B02500G, which could be the starting point.
+- **It needs a layout change.** In the present position it would hit R201, R202, R206, R208, D209, C208 and C210. Moved about 5.5 mm towards the input side, together with Q201, only C208 is in the way, by about 4 mm. Then re-route around Q201, refill, and repeat the release checks.
+
 Datasheets: [SPP17N80C3 and SPA17N80C3](https://www.infineon.com/dgdl/Infineon-SPP_A17N80C3-DS-v02_07-en.pdf), [FCPF11N60F](https://www.onsemi.com/products/discrete-power-modules/mosfets/fcpf11n60f), [WIMA MKP 10](https://www.wima.de/wp-content/uploads/media/e_WIMA_MKP_10.pdf).
