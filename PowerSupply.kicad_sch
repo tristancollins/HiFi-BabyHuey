@@ -2068,7 +2068,7 @@
 		)
 		(uuid "05e45f00-3c6b-4c0c-9ffb-3fe26fcda007")
 	)
-	(text "* HS201 (Q201): the taller the better, if the chassis allows\n- 25 mm: HSE-B20250-040H\n- 38 mm: HSE-B20380-040H-01\n- 50 mm: HSE-B20500-040H\n- all have the same pins. Avoid quick off-and-on"
+	(text "* HS201 (Q201): the taller the better, if the chassis allows\n- 25 mm: HSE-B20250-040H\n- 38 mm: HSE-B20380-040H\n- 50 mm: HSE-B20500-040H\n- all have the same pins. Avoid quick off-and-on"
 		(exclude_from_sim no)
 		(at 219.202 36.576 0)
 		(effects

@@ -195,11 +195,28 @@ A faster gate lowers the total heat, but the FET turns on harder and the peak ch
 | Heatsink | Height | Stock, price | Heatsink temperature | FCPF11N60F chip, peak |
 |---|---|---|---|---|
 | HSE-B20250-040H (now) | 25 mm | 385, £0.81 | about 87 °C | about 166 °C |
-| HSE-B20380-040H-01 | 38 mm | 440, £0.90 | about 73 °C | about 152 °C |
+| HSE-B20380-040H (first choice) | 38 mm | about 2,100, £0.88 (web listing, recheck) | about 73 °C | about 152 °C |
 | HSE-B20500-040H | 50 mm | 1,759, £1.17 | about 68 °C | about 148 °C |
 
-  There isn't 50 mm of height in Tristan's chassis, so 38 mm is the one to measure for. It has no screw holes, so the FET needs a clip, or a hole drilled. It is on the BoM as an extra line, to order alongside the 25 mm one. HSE-B20381-035H (38 mm, 5,103 in stock, £1.02) has holes and the same pin spacing, but a different profile: check the FET still lines up before using it.
+  There isn't 50 mm of height in Tristan's chassis, so 38 mm is the first choice for HS201, subject to the height check below. The BoM orders one 38 mm and two 25 mm: one for HS202, and one for HS201 in case the 38 mm doesn't fit. Order the standard HSE-B20380-040H ([drawing](https://www.sameskydevices.com/product/resource/hse-b20x.pdf)), which has screw holes. The [-01 version](https://www.sameskydevices.com/product/resource/hse-b20x-01.pdf), listed here before, has none. HSE-B20381-035H (38 mm, 5,103 in stock, £1.02) has holes and the same pin spacing, but a different profile: check the FET still lines up before using it.
 - **Avoid quick off-and-on.** Let the valves cool for a minute or so first.
+
+### Fitting Q201: use the upper screw hole
+
+The 25 mm heatsink has screw holes 15 and 19.9 mm above the board, and the 38 mm one has a third at 25 mm. The Jan 2022 build uses the 15 mm hole. **Rev 3 needs the 19.9 mm hole on Q201**, because the middle leg has to be bent. From the FCPF11N60F datasheet drawing (case 221AT):
+
+| | 15 mm hole | 19.9 mm hole |
+|---|---|---|
+| Body to board | about 2.4 mm | about 7.3 mm |
+| Wide part of the legs (up to 1.47 mm wide, 3.2 mm long) | Hits the board: the holes are 1.2 mm | Ends about 4 mm above the board |
+| Room to bend the middle leg | None | Enough |
+| Leg below the board, for soldering | - | about 3 to 4 mm |
+
+1. Bend the middle leg 2.54 mm forward, away from the heatsink, starting below the wide part. Grip the leg next to the body with pliers, so the bend doesn't stress the case.
+2. Screw the FET to the heatsink, so the hole sets its height.
+3. Fit both to the board, check the legs aren't strained, and solder last.
+
+Q202 has straight legs and the standard footprint, so the bend doesn't apply to it.
 
 ### Heatsink height, and the wide alternative
 
@@ -211,12 +228,14 @@ The valve sockets are on the back of the board, so the heatsinks hang down into 
 | 38.1 mm | about 50 mm |
 | 50.8 mm | about 63 mm |
 
+**Tristan's chassis:** the front panel is 56 mm high. If it covers the edges of the top and bottom panels, the inside is about 50 mm with 3 mm panels, and the 38 mm heatsink just fits. To check on the existing amp (unplugged and discharged): there should be **41 mm or more** from the component side of the board, next to Q201, to the inside of the bottom panel, with no screw heads, feet fixings or wiring in the way.
+
 If 38 mm doesn't fit, a **wider** 25.4 mm one should cool better than any height of the present profile up to 50 mm. **Not on the board or the BoM: this is an option.**
 
 | | Size (W x D x H) | Rating, natural convection | Heatsink temperature | FCPF11N60F chip, peak |
 |---|---|---|---|---|
 | HSE-B20250-040H (now) | 34.5 x 12 x 25 mm | 15 °C/W | about 87 °C | about 166 °C |
-| HSE-B20380-040H-01 | 34.5 x 12 x 38 mm | 10.1 °C/W | about 73 °C | about 152 °C |
+| HSE-B20380-040H (first choice) | 34.5 x 12 x 38 mm | 10.1 °C/W | about 73 °C | about 152 °C |
 | Fischer SK 129 25,4 STS | 42 x 25 x 25.4 mm | 6.5 °C/W | about 64 °C | about 143 °C |
 
 - The SK 129 rating is from an RS listing, and another RS page gives 3.5. Check it with Fischer's datasheet. Its temperatures here assume 8.5 °C/W, because heatsinks do worse than their rating at low power. Same 2.8 W, 40 °C air and restart after 4 s as the table above.

@@ -10,12 +10,11 @@ Corrections and improvements to the Dec 2023 design. Changes to the existing amp
 
 **Before ordering boards:**
 
-1. Choose Q201's heatsink from the chassis's internal height: [how much is needed](bom-review.md#heatsink-height-and-the-wide-alternative). A wide heatsink means a board change, so decide this first.
-2. Check the Q201 footprint against the FCPF11N60F datasheet drawing. A real part won't be available until the whole order is placed.
-3. Repeat the stock check: `python3 tools/mouser.py pn ...`, against [mouser-stock.csv](mouser-stock.csv).
-4. Merge to `master`, update the README warning, and close issues #6 and #7.
+1. Check there is 41 mm or more from the board to the bottom panel, for the 38 mm heatsink on Q201 ([details](bom-review.md#heatsink-height-and-the-wide-alternative)). Both heights are being ordered, so this only blocks the order if you might want the wide one instead, which needs a board change.
+2. Repeat the stock check: `python3 tools/mouser.py pn ...`, against [mouser-stock.csv](mouser-stock.csv).
+3. Merge to `master`, update the README warning, and close issues #6 and #7.
 
-**When the parts arrive, before soldering:** bend the middle leg of the FCPF11N60F 2.54 mm forward and try it in the board.
+**When the parts arrive, before soldering:** bend the middle leg of the FCPF11N60F 2.54 mm forward, use the heatsink's **19.9 mm** screw hole, and try it in the board ([how](bom-review.md#fitting-q201-use-the-upper-screw-hole)).
 
 **After any board change:** refill the zones (B) and save in KiCad, then run `tools/check.sh`, `tools/gerbers.sh`, `tools/gerber_clearance.py` and `tools/ibom.sh` ([how](../tools/README.md)). The schematic PDF and README pictures update themselves on GitHub.
 
@@ -62,7 +61,7 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 ### [Issue #7](https://github.com/tristancollins/HiFi-BabyHuey/issues/7): alternate MOSFET
 
 - [x] Q201 is now FCPF11N60F, on the schematic, board and BoM. It replaces SPP17N80C3, which failed in one build after a fast restart. Reasons: [bom-review.md](bom-review.md).
-- [ ] Fit a taller heatsink on Q201. 38 mm (HSE-B20380-040H-01) is the likely one, if it fits the chassis. 50 mm is too tall for Tristan's. Same pins: [options](bom-review.md#parts-around-q201).
+- [ ] Fit a taller heatsink on Q201. 38 mm (HSE-B20380-040H) is the first choice, if it fits the chassis; a 25 mm one is ordered too. 50 mm is too tall for Tristan's. Same pins: [options](bom-review.md#parts-around-q201).
 - [x] Note on the schematic that SPP17N80C3, or any other part with a metal tab, needs an insulating pad and shouldered bush: the tab is live, at about 430 V.
 - [x] Correct the schematic note saying no isolation is needed. It only applies to the fully encapsulated parts.
 - [x] Fix the heatsink pad clearance above before closing this issue.
@@ -131,5 +130,6 @@ In order of expected benefit:
   - Gaps between two high-voltage nets that are below the rule: Q201's pins (1.69 mm) and Q202's pins (0.64 mm), both already in the DRC list, and J101's two terminals (2.40 mm, the block's 5 mm pitch; 275 V AC is about 390 V peak, and IPC-2221 asks for about 1.2 mm uncoated).
   - Control: the same measurement on the Dec 2023 board finds its fault, 0.51 mm from Q201 and the rectifier output to GNDA.
 - [x] README: make the 50 mA bias suggestion conditional on the uprated R208.
-- [ ] Check the Q201 footprint against the FCPF11N60F datasheet drawing before ordering, and the leg bend on the real part before soldering.
+- [x] Check the Q201 footprint against the FCPF11N60F datasheet drawing. Done on 21 December 2026: pin pitch, hole size and leg length suit it, with the FET on the heatsink's 19.9 mm hole.
+- [ ] Check the leg bend on the real part, before soldering.
 - [ ] Close issues #6 and #7 once the changes are merged.
