@@ -2,7 +2,7 @@
 
 Scripts used while preparing rev 3. Run them from the repo root. They need
 [uv](https://docs.astral.sh/uv/) for the Python ones and [Podman](https://podman.io/) for the ones that use KiCad
-(the `docker.io/kicad/kicad:10.0` image). Nothing here changes the design files; `gerbers.sh` and `ibom.sh` overwrite their own outputs.
+(the `docker.io/kicad/kicad:10.0` image). Nothing here changes the design files; `gerbers.sh`, `ibom.sh` and `orders.py` overwrite their own outputs.
 
 | Script | What it does | Run time |
 |---|---|---|
@@ -15,6 +15,8 @@ Scripts used while preparing rev 3. Run them from the repo root. They need
 | `ground_noise.py` | Rough model of hum coupling through the ground copper: micro-volts at the input and feedback ground points per amp in each current path | about 30 s |
 | `q201_switch_on.py` | Rough switch-on model of the HT ripple filter: Q201's peak power, heat and chip temperature, and B+ ripple, for three gate networks | under a minute |
 | `mouser.py` | Mouser stock and price lookup (read-only search API) | a few s |
+| `digikey.py` | The same for Digikey UK | a few s |
+| `orders.py` | Makes the Mouser and Digikey order lists (`bom/order-*.csv` and two sheets) from the main sheet of `BabyHuey.xlsx` | a few s |
 
 ## Examples
 
@@ -38,6 +40,12 @@ uv run --with numpy --with scipy tools/q201_switch_on.py
 
 # Stock check: needs a Mouser Search API key in MOUSER_SEARCH_KEY or ~/.config/mouser.env
 python3 tools/mouser.py pn 594-5083NW220K0J 282838-6
+
+# The same at Digikey: needs DIGIKEY_CLIENT_ID and DIGIKEY_CLIENT_SECRET, or ~/.config/digikey.env
+python3 tools/digikey.py pn HSE-B20380-040H-ND 2N5551BU
+
+# Remake the order lists after editing the BoM
+uv run --with openpyxl tools/orders.py
 ```
 
 ## Notes

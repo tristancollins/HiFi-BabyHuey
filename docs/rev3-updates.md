@@ -11,7 +11,7 @@ Corrections and improvements to the Dec 2023 design. Changes to the existing amp
 **Before ordering boards:**
 
 1. Check there is 41 mm or more from the board to the bottom panel, for the 38 mm heatsink on Q201 ([details](bom-review.md#heatsink-height-and-the-wide-alternative)). Both heights are being ordered, so this only blocks the order if you might want the wide one instead, which needs a board change.
-2. Repeat the stock check: `python3 tools/mouser.py pn ...`, against [mouser-stock.csv](mouser-stock.csv).
+2. Choose Digikey or Mouser ([comparison](bom-review.md#where-to-order)), and repeat the stock check with `tools/digikey.py` or `tools/mouser.py`.
 3. Merge to `master`, update the README warning, and close issues #6 and #7.
 
 **When the parts arrive, before soldering:** bend the middle leg of the FCPF11N60F 2.54 mm forward, use the heatsink's **19.9 mm** screw hole, and try it in the board ([how](bom-review.md#fitting-q201-use-the-upper-screw-hole)).

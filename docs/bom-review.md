@@ -1,8 +1,28 @@
 # BoM review (December 2026)
 
-Stock was checked live through Mouser's API on **18 December 2026**, for one board. Every line is in [mouser-stock.csv](mouser-stock.csv).
+## Where to order
 
-**54 of 57 order lines are in stock and current**, counting FCPF11N60F for **Q201**. The original FQPF8N60C has no stock and is end of life.
+Stock was checked live on **21 December 2026**, for one amp. **All 55 lines can come from either supplier**, in one order:
+
+| | Digikey | Mouser |
+|---|---|---|
+| Order list, for upload | [order-digikey.csv](../bom/order-digikey.csv) | [order-mouser.csv](../bom/order-mouser.csv) |
+| Stock and prices | [digikey-stock.csv](digikey-stock.csv) | [mouser-stock.csv](mouser-stock.csv) |
+| Differences from the BoM | Five substitutes, below | 38 mm heatsink is the version without screw holes: drill one |
+
+Both sets of order numbers are in the main sheet of `BabyHuey.xlsx`. After changing it, run `tools/orders.py` to remake the lists. Not in either: valves, valve sockets, transformers and standoffs, nor the panel LED (discontinued; Tristan is reusing the existing one).
+
+Digikey substitutes:
+
+| Ref | BoM part | Digikey | Notes |
+|---|---|---|---|
+| C206, C211, C304, C305, C404, C405 | EEU-EE2C470 | EEU-ED2C470 | Same maker, value and voltage. 10 mm wide, 5 mm pitch |
+| C208 | UPM2W100MHD | UPS2W100MHD1TN | 16 mm wide, 7.5 mm pitch, 105 °C. Discontinued, 250 left |
+| C302, C303, C402, C403 | WIMA MKP1J032205F00JYSD | TDK B32653A6224J000 | Polypropylene, 630 V DC, 26.5 x 8.5 mm, 22.5 mm pitch |
+| D101-D104 | SF51-B | SB550A-E3/54 | 5 A, 50 V, same package, but a Schottky, so the loop breaker conducts at a lower voltage |
+| HS202, and the spare for HS201 | HSE-B20250-040H | HSE-B20254-035H | Same 25.4 mm pin spacing, screw holes at 13.5 and 18.3 mm: use the upper one. On Q201 it leaves only about 2.5 mm to bend the middle leg |
+
+None of the substitutes has been tried on a board. Several makers sell a "2N5551" and a "UF4007": the Digikey list uses onsemi's.
 
 ## Changed
 
@@ -195,10 +215,10 @@ A faster gate lowers the total heat, but the FET turns on harder and the peak ch
 | Heatsink | Height | Stock, price | Heatsink temperature | FCPF11N60F chip, peak |
 |---|---|---|---|---|
 | HSE-B20250-040H (now) | 25 mm | 385, £0.81 | about 87 °C | about 166 °C |
-| HSE-B20380-040H (first choice) | 38 mm | about 2,100, £0.88 (web listing, recheck) | about 73 °C | about 152 °C |
+| HSE-B20380-040H (first choice) | 38 mm | Digikey 71, £1.12; Mouser none | about 73 °C | about 152 °C |
 | HSE-B20500-040H | 50 mm | 1,759, £1.17 | about 68 °C | about 148 °C |
 
-  There isn't 50 mm of height in Tristan's chassis, so 38 mm is the first choice for HS201, subject to the height check below. The BoM orders one 38 mm and two 25 mm: one for HS202, and one for HS201 in case the 38 mm doesn't fit. Order the standard HSE-B20380-040H ([drawing](https://www.sameskydevices.com/product/resource/hse-b20x.pdf)), which has screw holes. The [-01 version](https://www.sameskydevices.com/product/resource/hse-b20x-01.pdf), listed here before, has none. HSE-B20381-035H (38 mm, 5,103 in stock, £1.02) has holes and the same pin spacing, but a different profile: check the FET still lines up before using it.
+  There isn't 50 mm of height in Tristan's chassis, so 38 mm is the first choice for HS201, subject to the height check below. The BoM orders one 38 mm and two 25 mm: one for HS202, and one for HS201 in case the 38 mm doesn't fit. From Digikey, order the standard HSE-B20380-040H ([drawing](https://www.sameskydevices.com/product/resource/hse-b20x.pdf)), which has screw holes. The [-01 version](https://www.sameskydevices.com/product/resource/hse-b20x-01.pdf), listed here before, has none, but Mouser has 440 at £0.90: if you use it, drill 3.2 mm, 19.9 mm up from the bottom edge, and deburr it. HSE-B20381-035H (38 mm, 5,103 in stock, £1.02) has holes and the same pin spacing, but a different profile: check the FET still lines up before using it.
 - **Avoid quick off-and-on.** Let the valves cool for a minute or so first.
 
 ### Fitting Q201: use the upper screw hole
