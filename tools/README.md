@@ -51,7 +51,7 @@ uv run --with openpyxl tools/orders.py
 ## Notes
 
 - `gerber_clearance.py` needs Gerbers with net attributes. KiCad 10's `kicad-cli pcb export gerbers` adds them;
-  the Dec 2023 set on `master` has none. It exits with status 1 if a high-voltage net is closer to ground than its rule.
+  the Dec 2023 set had none. It exits with status 1 if a high-voltage net is closer to ground than its rule.
   Tested against the Dec 2023 board (re-exported with KiCad 10): it finds the 0.51 mm fault.
 - `ground_noise.py` and `q201_switch_on.py` are models with rough values. Use them to compare layouts or parts,
   not as measurements. Their results are quoted in `docs/layout-trial.md` and `docs/bom-review.md`.

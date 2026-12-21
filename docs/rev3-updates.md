@@ -2,17 +2,17 @@
 
 Corrections and improvements to the Dec 2023 design. Changes to the existing amp are in [build-alterations.md](build-alterations.md).
 
-> **Do not order boards from the Dec 2023 Gerbers.** About 430 V is only 0.51 mm from ground. The Gerbers on this branch were re-exported on 20 December 2026, but the release checks below are not finished.
+> **Do not order boards from the Dec 2023 Gerbers.** About 430 V is only 0.51 mm from ground. The current Gerbers say "Dec 2026" on the silkscreen. No board has been built from them yet.
 
 ## Where things stand (21 December 2026)
 
-**Start here when picking this up again.** The rev 3 design is complete enough to review, on the `build-and-rev3-lists` branch. No rev 3 board has been built or measured, and nothing is merged to `master`, which still holds the faulty Dec 2023 design. A set of PCBWay fabrication files (`BabyHuey.kicad_pcb.zip`: Gerbers, drill files, BoM and positions) was added on 21 December 2026. Its copper, masks, outline and holes are the same as in `Gerbers/`, and it gives the same clearance results. It was uploaded for a price only: nothing has been ordered. 2 oz copper was quoted at about $10 extra. Make a new set after any board change. The `layout-trial` and `bias-trimmer-resistors` branches are already merged into this one.
+**Start here when picking this up again.** The rev 3 design is finished and merged to `master`, replacing the faulty Dec 2023 one. No rev 3 board has been built or measured. A set of PCBWay fabrication files (`BabyHuey.kicad_pcb.zip`: Gerbers, drill files, BoM and positions) was added on 21 December 2026. Its copper, masks, outline and holes are the same as in `Gerbers/`, and it gives the same clearance results. It was uploaded for a price only. Use `Gerbers.zip` for ordering. 2 oz copper was quoted at about $10 extra. Make a new set after any board change. The `layout-trial` and `bias-trimmer-resistors` branches are already merged into this one.
 
 **Before ordering boards:**
 
 1. Check there is 41 mm or more from the board to the bottom panel, for the 38 mm heatsink on Q201 ([details](bom-review.md#heatsink-height-and-the-wide-alternative)). Both heights are being ordered, so this only blocks the order if you might want the wide one instead, which needs a board change.
 2. Choose Digikey or Mouser ([comparison](bom-review.md#where-to-order)), and repeat the stock check with `tools/digikey.py` or `tools/mouser.py`.
-3. Merge to `master`, update the README warning, and close issues #6 and #7.
+3. Close issues #6 and #7. (Merged to `master`, and the README warning updated, on 21 December 2026.)
 
 **Parts:** ordered from Digikey on 21 December 2026, with spares for Q201, Q202, D209 and R208. The panel LED, sockets and inlet on the chassis are not in that order.
 
