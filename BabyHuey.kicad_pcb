@@ -9,8 +9,8 @@
 	(paper "A3")
 	(title_block
 		(title "Engineer's Baby Huey")
-		(date "2022-01-09")
-		(rev "1")
+		(date "2026-12-21")
+		(rev "3")
 		(comment 4 "AISLER Project ID: RQTTUKLZ")
 	)
 	(layers
@@ -122194,7 +122194,7 @@
 				)
 			)
 		)
-		(property "Value" "FQPF8N60C"
+		(property "Value" "FCPF11N60F"
 			(at 2.54 -4.3 0)
 			(layer "F.Fab")
 			(uuid "d0906bb6-5d73-4a62-9e1b-455590d02305")
@@ -122227,7 +122227,7 @@
 				)
 			)
 		)
-		(property "mpn" "FQPF8N60C"
+		(property "mpn" "FCPF11N60F"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

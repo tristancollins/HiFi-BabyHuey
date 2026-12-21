@@ -6,6 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Baby Huey - \"Engineer's Version\" - Power Supply")
+		(date "2026-12-21")
+		(rev "3")
 	)
 	(lib_symbols
 		(symbol "Device:C_Polarized"
@@ -2110,7 +2112,7 @@
 		)
 		(uuid "2d617fad-47fe-4db9-836a-4bceb9c31c3b")
 	)
-	(text "* Q201, Q202: fully moulded (TO-220F) parts only\n- no insulating kit needed, use heat transfer pad / paste\n- a metal-tab part MUST have an insulating pad and bush\n* Q201: ORDER FCPF11N60F (moulded), same pins.\n- FQPF8N60C is end of life, and fakes are common"
+	(text "* Q201, Q202: fully moulded (TO-220F) parts only\n- no insulating kit needed, use heat transfer pad / paste\n- a metal-tab part MUST have an insulating pad and bush\n* Q201 was FQPF8N60C: same pins, but end of life,\n- and fakes are common"
 		(exclude_from_sim no)
 		(at 219.202 25.301 0)
 		(effects
@@ -4150,7 +4152,7 @@
 				)
 			)
 		)
-		(property "Value" "FQPF8N60C"
+		(property "Value" "FCPF11N60F"
 			(at 127 26.6446 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4192,7 +4194,7 @@
 				)
 			)
 		)
-		(property "mpn" "FQPF8N60C"
+		(property "mpn" "FCPF11N60F"
 			(at 127 33.02 0)
 			(hide yes)
 			(show_name no)

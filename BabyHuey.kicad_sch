@@ -6,7 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Baby Huey - \"Engineer's Version\"")
-		(date "2021-04-25")
+		(date "2026-12-21")
+		(rev "3")
 	)
 	(lib_symbols
 		(symbol "Device:Fuse"

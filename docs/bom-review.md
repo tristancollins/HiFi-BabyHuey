@@ -12,6 +12,7 @@ These keep the same value and footprint. They are updated in `BabyHuey.xlsx`, th
 |---|---|---|---|
 | C206, C211, C304, C305, C404, C405 | UPS2C470MHD1TO | EEU-EE2C470 | End of life. The new part is 10 mm wide on a 12.5 mm footprint, same 5 mm pitch |
 | C207, C306, C406 | UVR1E470MDD1TD | EEU-FR1E470 | End of life |
+| Q201 | FQPF8N60C | FCPF11N60F | End of life, no stock. [Why this one](#q201-the-alternative-fet) |
 | C209 | 517D106M160CC6AE3 | UCS2C100MPD | Obsolete |
 | C302, C303, C402, C403 | MKP10-.226305P22 | MKP1J032205F00JYSD | No stock. Same WIMA range; its size matches the footprint |
 | J101-J106, J108-J111 | 5441537 | 1935161 | End of life. The new part is the one the footprint is named after |
