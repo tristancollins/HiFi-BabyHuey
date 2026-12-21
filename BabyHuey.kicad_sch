@@ -3411,7 +3411,7 @@
 				)
 			)
 		)
-		(property "Value" "100n X class"
+		(property "Value" "150n X class"
 			(at 134.62 191.135 90)
 			(show_name no)
 			(do_not_autoplace no)

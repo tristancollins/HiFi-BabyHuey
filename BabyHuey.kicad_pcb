@@ -11461,7 +11461,7 @@
 				)
 			)
 		)
-		(property "Value" "100n X class"
+		(property "Value" "150n X class"
 			(at 7.5 4.25 180)
 			(layer "F.Fab")
 			(uuid "16ded395-a862-4198-b3af-ba8c7fb298bb")

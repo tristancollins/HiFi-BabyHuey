@@ -24,6 +24,12 @@ Digikey substitutes:
 
 None of the substitutes has been tried on a board. Several makers sell a "2N5551" and a "UF4007": the Digikey list uses onsemi's.
 
+**2N5551BU pin order: checked, and it matches the board.** From [onsemi's datasheet](https://www.onsemi.com/pdf/datasheet/2n5551t-d.pdf) (case 135AN), with the flat face towards you and the legs down, it is emitter, base, collector from left to right. All 12 positions on the board are wired the same way. When fitting them:
+
+- Match the flat face to the flat side of each printed outline. Some are turned 180° on the board.
+- Bend the middle leg back slightly, towards the rounded side: its hole is set back 1.27 mm.
+- Look for solder bridges between emitter and base, where the pads are 0.43 mm apart.
+
 ## Changed
 
 These keep the same value and footprint. They are updated in `BabyHuey.xlsx`, the schematic and the board file.
@@ -36,7 +42,8 @@ These keep the same value and footprint. They are updated in `BabyHuey.xlsx`, th
 | C209 | 517D106M160CC6AE3 | UCS2C100MPD | Obsolete |
 | C302, C303, C402, C403 | MKP10-.226305P22 | MKP1J032205F00JYSD | No stock. Same WIMA range; its size matches the footprint |
 | J101-J106, J108-J111 | 5441537 | 1935161 | End of life. The new part is the one the footprint is named after |
-| 2N5551 (12) | Central | Diotec | Central's was not listed. **Compare the pin order (E-B-C) with the datasheet before soldering** |
+| 2N5551 (12) | Central | Diotec | Central's was not listed. **Compare the pin order (E-B-C) with the datasheet before soldering.** Done for onsemi's 2N5551BU, [above](#where-to-order), but not for Diotec's |
+| C101 | Labelled 100n | Labelled 150n | The part listed, R463I315040H2M, has always been 150n. It bypasses R101 in the ground loop breaker, so the value isn't critical |
 | R308, R309, R408, R409 | 5083NW220K0JA100, then FMF200FTE52-220K | PR02000202203JR500 (Vishay PR02, Mouser 594-5083NW220K0J) | FMF200 has a 15.5 mm body, too long for the footprint's 15.24 mm hole spacing. PR02 is 10.0 × 3.9 mm max, the same resistor as the original, on a different reel |
 | R204, R312, R313, R335, R336, R412, R413, R435, R436 (1M) | MF0207FRE52-1M | HVR2500001004FR500 | Not needed for voltage: it is the part R202 needs, so all ten 1M resistors are now one BoM line. Same 1% tolerance and footprint. Its higher noise limit (5 µV/V) and ±200 ppm/K drift don't matter in these positions |
 | 1k, 1k 2W and 47k 2W resistors | Distributor codes | Manufacturer part numbers | Same or equivalent parts, now easier to look up |

@@ -14,7 +14,9 @@ Corrections and improvements to the Dec 2023 design. Changes to the existing amp
 2. Choose Digikey or Mouser ([comparison](bom-review.md#where-to-order)), and repeat the stock check with `tools/digikey.py` or `tools/mouser.py`.
 3. Merge to `master`, update the README warning, and close issues #6 and #7.
 
-**When the parts arrive, before soldering:** bend the middle leg of the FCPF11N60F 2.54 mm forward, use the heatsink's **19.9 mm** screw hole, and try it in the board ([how](bom-review.md#fitting-q201-use-the-upper-screw-hole)).
+**Parts:** ordered from Digikey on 21 December 2026, with spares for Q201, Q202, D209 and R208. The panel LED, sockets and inlet on the chassis are not in that order.
+
+**When the parts arrive, before soldering:** the 2N5551BU pin order is already checked ([how to fit them](bom-review.md#where-to-order)). For Q201, bend the middle leg of the FCPF11N60F 2.54 mm forward, use the heatsink's **19.9 mm** screw hole, and try it in the board ([how](bom-review.md#fitting-q201-use-the-upper-screw-hole)).
 
 **After any board change:** refill the zones (B) and save in KiCad, then run `tools/check.sh`, `tools/gerbers.sh`, `tools/gerber_clearance.py` and `tools/ibom.sh` ([how](../tools/README.md)). The schematic PDF and README pictures update themselves on GitHub.
 
