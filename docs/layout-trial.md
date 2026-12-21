@@ -1,6 +1,6 @@
 # Layout trial
 
-**A complete re-route of the board on the `layout-trial` branch, to show what could be improved. Review it before using it: don't order boards from it yet.**
+**A complete re-route of the board, first tried on the `layout-trial` branch. It is now the rev 3 layout, merged to `master` on 21 December 2026. No board has been built from it yet.**
 
 ![Before and after](images/layout-trial.png)
 
