@@ -135,4 +135,4 @@ Tweaking.
 
 The poweramp bias set at 40mA is slightly on the low side according to https://www.vtadiy.com/loadline-calculators/power-stage-calculator/
 
-It could be increased to 50mA.
+It could be increased to 50mA, but only if R208 is the uprated 2W part: at 50mA it dissipates about 0.9W.

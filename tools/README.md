@@ -2,13 +2,15 @@
 
 Scripts used while preparing rev 3. Run them from the repo root. They need
 [uv](https://docs.astral.sh/uv/) for the Python ones and [Podman](https://podman.io/) for the ones that use KiCad
-(the `docker.io/kicad/kicad:10.0` image). Nothing here changes the design files.
+(the `docker.io/kicad/kicad:10.0` image). Nothing here changes the design files; `gerbers.sh` and `ibom.sh` overwrite their own outputs.
 
 | Script | What it does | Run time |
 |---|---|---|
 | `check.sh [ref]` | ERC and DRC (with schematic parity) on the working tree and on a git ref (default `HEAD`), then lists new and gone violations | about 1 min |
 | `gerber_clearance.py` | Measures copper gaps in the exported Gerbers by net, against the net-class rules: high-voltage nets to ground, high-voltage net pairs, NPTH holes to copper | under a minute |
-| `board_geometry.py` | Exports the board's copper and part outlines to JSON, for the next two scripts (runs in the KiCad container) | a few s |
+| `gerbers.sh` | Re-exports `Gerbers/` and `Gerbers.zip` | a few s |
+| `ibom.sh` | Regenerates `bom/ibom.html` (InteractiveHtmlBom) | a few s |
+| `board_geometry.py` | Exports the board's copper and part outlines to JSON, for `plot_nets.py` and `ground_noise.py` (runs in the KiCad container) | a few s |
 | `plot_nets.py` | Draws an area of the board with chosen nets highlighted, both layers in one picture | a few s |
 | `ground_noise.py` | Rough model of hum coupling through the ground copper: micro-volts at the input and feedback ground points per amp in each current path | about 30 s |
 | `q201_switch_on.py` | Rough switch-on model of the HT ripple filter: Q201's peak power, heat and chip temperature, and B+ ripple, for three gate networks | under a minute |

@@ -4,26 +4,48 @@ Corrections and improvements to the Dec 2023 design. Changes to the existing amp
 
 > **Do not order boards from the Dec 2023 Gerbers.** About 430 V is only 0.51 mm from ground. The Gerbers on this branch were re-exported on 20 December 2026, but the release checks below are not finished.
 
+## Where things stand (21 December 2026)
+
+**Start here when picking this up again.** The rev 3 design is complete enough to review, on the `build-and-rev3-lists` branch. No rev 3 board has been built or measured, and nothing is merged to `master`, which still holds the faulty Dec 2023 design. A set of PCBWay fabrication files (`BabyHuey.kicad_pcb.zip`: Gerbers, drill files, BoM and positions) was added on 21 December 2026. Its copper, masks, outline and holes are the same as in `Gerbers/`, and it gives the same clearance results. It was uploaded for a price only: nothing has been ordered. 2 oz copper was quoted at about $10 extra. Make a new set after any board change. The `layout-trial` and `bias-trimmer-resistors` branches are already merged into this one.
+
+**Before ordering boards:**
+
+1. Go through the 35 remaining DRC clearance errors (section 4). They are all pin spacing on transistor packages, and none involves the ground plane.
+2. Buy one FCPF11N60F and check it against the Q201 footprint, which needs the middle leg bent 2.54 mm forward.
+3. Measure the height above Q201 in the chassis. The 25 mm heatsink fits; 38 mm is better if there is about 40 mm of room. Both are on the BoM.
+4. Repeat the stock check: `python3 tools/mouser.py pn ...`, against [mouser-stock.csv](mouser-stock.csv).
+5. Merge to `master`, update the README warning, and close issues #6 and #7.
+
+**After any board change:** refill the zones (B) and save in KiCad, then run `tools/check.sh`, `tools/gerbers.sh`, `tools/gerber_clearance.py` and `tools/ibom.sh` ([how](../tools/README.md)). The schematic PDF and README pictures update themselves on GitHub.
+
+**Optional:** the unticked layout items in section 3, and "Rev 3" on the silkscreen. The board title block still has an old AISLER project ID in a comment.
+
+**Decided, so no need to revisit:** one undivided ground plane, C208 stays at 10u, no on-board or per-valve fuses, no film capacitors beside C307 and C407, R213 stays "TBD", and the panel LED is left as it is. Reasons for Q201 and C208 are in [bom-review.md](bom-review.md#q201-history).
+
+**The existing amp** (Jan 2022 board) is separate. None of its fixes are ticked off yet: start with the ground loop breaker, the first job in [build-alterations.md](build-alterations.md).
+
 ## Pictures
 
-Done so far: ground copper pulled back from the ~430 V nets.
+These date from before the re-route on `layout-trial`; the README has current pictures.
+
+Done first: ground copper pulled back from the ~430 V nets.
 
 ![Changes done](images/rev3-done.png)
 
-Still planned (a sketch, not final routing):
+Planned at that point (a sketch; most of it is now done, see section 3):
 
 ![Changes planned](images/rev3-planned.png)
 
 ## 1. Must fix
 
-- [ ] **Restore HV clearances.** KiCad 7 renamed nets, so 39 of the 103 net-class rules matched nothing. The rules are now fixed, and the board has been refilled in KiCad 10. **The Gerbers still have the fault until they are re-exported.**
+- [x] **Restore HV clearances.** KiCad 7 renamed nets, so 39 of the 103 net-class rules matched nothing. The rules are now fixed, and the board has been refilled in KiCad 10. The re-exported Gerbers have been measured too (section 4).
 - [x] **Default track widths.** New net classes, so a re-drawn track comes out at the width already used: VHV_Power (B+, B+A/B, B+out, HV±, rectifier output, Q201 drain) and HV_Power (LV±, LVin, Driver±) at 1.0 mm, Ground (GNDA) at 2.0 mm. Clearances are unchanged. All of B+ is now 1.0 mm, and the Q403 collector track 0.5 mm.
   - [x] Put these in `VHV` (2.5 mm): `Net-(Q201-D)`, `Net-(D201-K)`, `Net-(D209-K)`, `Net-(Q201-S)`.
   - [x] Re-assign the 30 stale `LV` and 5 stale `Safety` rules too.
   - [ ] Name these nets with labels in the schematic, so renaming can't break the rules again.
   - [x] Refill zones. Confirmed 2.5 mm from ground at D201, D202, TH201, C205, R201, R206, R208 and Q201.
 - [x] **Heatsink pads to ground:** 0.25 mm in Dec 2023, 0.51 mm in Jan 2022. Now 2.5 mm round every heatsink hole in the footprint (`HSE-B20250-040H`), used on HS201. HS202 is set to 1.0 mm on the board: Q202's drain is the LV supply, in the HV class. R202 moved 0.25 mm to clear HS201.
-- [ ] **Keep the Dec 2023 ground loop breaker fix** (R101 in parallel with C101).
+- [x] **Keep the Dec 2023 ground loop breaker fix** (R101 in parallel with C101). Confirmed on the board, 21 December 2026.
 
 ## 2. Schematic and BoM
 
@@ -38,7 +60,7 @@ Details, proposed parts and the Mouser stock check: [bom-review.md](bom-review.m
 
 ### [Issue #7](https://github.com/tristancollins/HiFi-BabyHuey/issues/7): alternate MOSFET
 
-- [x] Add FCPF11N60F as the alternative to Q201, on the schematic and BoM. It replaces SPP17N80C3, which failed in one build after a fast restart. Reasons: [bom-review.md](bom-review.md).
+- [x] Q201 is now FCPF11N60F, on the schematic, board and BoM. It replaces SPP17N80C3, which failed in one build after a fast restart. Reasons: [bom-review.md](bom-review.md).
 - [ ] Fit a taller heatsink on Q201. 38 mm (HSE-B20380-040H-01) is the likely one, if it fits the chassis. 50 mm is too tall for Tristan's. Same pins: [options](bom-review.md#parts-around-q201).
 - [x] Note on the schematic that SPP17N80C3, or any other part with a metal tab, needs an insulating pad and shouldered bush: the tab is live, at about 430 V.
 - [x] Correct the schematic note saying no isolation is needed. It only applies to the fully encapsulated parts.
@@ -93,7 +115,7 @@ In order of expected benefit:
 
 ## 4. Release checks
 
-- [ ] DRC: review every remaining clearance error. `layout-trial` has 35, none involving the ground plane: 24 between the small transistors' pins, 4 at Q202 and 7 around Q201.
+- [ ] DRC: review every remaining clearance error. There are 35, none involving the ground plane: 24 between the small transistors' pins, 4 at Q202 and 7 around Q201.
 - [x] Q201's pins were 0.63 mm apart. `layout-trial` uses a footprint with the middle leg bent forward, which gives 1.69 mm.
 - [x] Set rev 3 and the date in the title blocks (21 December 2026). Both earlier versions say rev 1. The silkscreen says "Dec 2026", with no rev number.
 - [x] Re-export Gerbers, drill files and zip (20 December 2026, KiCad 10, zones refilled; same layers and inch drill files as Dec 2023). The schematic PDF is regenerated by GitHub Actions. Re-export again after any further board change.
@@ -103,5 +125,6 @@ In order of expected benefit:
   - Heatsink holes: HS201 2.52 mm to the nearest copper, HS202 1.0 mm (its own rule).
   - Gaps between two high-voltage nets that are below the rule: Q201's pins (1.69 mm) and Q202's pins (0.64 mm), both already in the DRC list, and J101's two terminals (2.40 mm, the block's 5 mm pitch; 275 V AC is about 390 V peak, and IPC-2221 asks for about 1.2 mm uncoated).
   - Control: the same measurement on the Dec 2023 board finds its fault, 0.51 mm from Q201 and the rectifier output to GNDA.
-- [ ] README: make the 50 mA bias suggestion conditional on the uprated R208.
+- [x] README: make the 50 mA bias suggestion conditional on the uprated R208.
+- [ ] Check the Q201 footprint and leg bend against a real FCPF11N60F.
 - [ ] Close issues #6 and #7 once the changes are merged.
