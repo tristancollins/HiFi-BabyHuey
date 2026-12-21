@@ -7626,7 +7626,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 103.505 111.125 0)
 			(hide yes)
 			(show_name no)
@@ -7814,7 +7814,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 103.505 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -13202,7 +13202,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 111.76 103.505 0)
 			(hide yes)
 			(show_name no)
@@ -13295,7 +13295,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 111.76 68.58 0)
 			(hide yes)
 			(show_name no)

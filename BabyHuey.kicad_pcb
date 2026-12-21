@@ -27062,7 +27062,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 415.356 -159.832 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -27334,7 +27334,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 214.376 449.58 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -80870,7 +80870,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 211.836 43.688 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -100738,7 +100738,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 94.742 371.094 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -115155,7 +115155,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 10.922 246.126 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -120313,7 +120313,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 211.836 43.688 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -120585,7 +120585,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 415.356 -159.832 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -120857,7 +120857,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 211.836 43.688 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -121347,7 +121347,7 @@
 				)
 			)
 		)
-		(property "mpn" "MF0207FRE52-1M"
+		(property "mpn" "HVR2500001004FR500"
 			(at 415.356 -159.832 180)
 			(unlocked yes)
 			(layer "F.Fab")

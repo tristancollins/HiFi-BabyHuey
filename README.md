@@ -50,7 +50,7 @@ Area:	48356.2259 sq. mm
 - DON'T INSTALL VALVES
 - Connect a multimeter to a B+ point (R334) and set to 500Vdc setting.
 - If you have a second multimeter, connect it to a V_Bias point (R332) and set it to 200Vdc.
-- Switch the amplifier on and closely monitor the reading(s) - B+ should be ~430Vdc, V_Bias should be ~125Vdc.
+- Switch the amplifier on and closely monitor the reading(s) - B+ should be ~430Vdc, V_Bias should be ~-125Vdc.
 - If so, switch off, unplug and watch the reading(s). B+ should decrease slowly to zero over a few minutes. V_Bias should decrease faster.
 - **If neither of these things happen, you have a problem... Stop, unplug everything and get help.**
 

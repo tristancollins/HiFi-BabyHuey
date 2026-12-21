@@ -18,13 +18,14 @@ These keep the same value and footprint. They are updated in `BabyHuey.xlsx`, th
 | J101-J106, J108-J111 | 5441537 | 1935161 | End of life. The new part is the one the footprint is named after |
 | 2N5551 (12) | Central | Diotec | Central's was not listed. **Compare the pin order (E-B-C) with the datasheet before soldering** |
 | R308, R309, R408, R409 | 5083NW220K0JA100, then FMF200FTE52-220K | PR02000202203JR500 (Vishay PR02, Mouser 594-5083NW220K0J) | FMF200 has a 15.5 mm body, too long for the footprint's 15.24 mm hole spacing. PR02 is 10.0 × 3.9 mm max, the same resistor as the original, on a different reel |
+| R204, R312, R313, R335, R336, R412, R413, R435, R436 (1M) | MF0207FRE52-1M | HVR2500001004FR500 | Not needed for voltage: it is the part R202 needs, so all ten 1M resistors are now one BoM line. Same 1% tolerance and footprint. Its higher noise limit (5 µV/V) and ±200 ppm/K drift don't matter in these positions |
 | 1k, 1k 2W and 47k 2W resistors | Distributor codes | Manufacturer part numbers | Same or equivalent parts, now easier to look up |
 
 Also in the spreadsheet:
 
 - Replaced part numbers are kept in the Notes column.
 - The parts not fitted (C301, C401, R301, R401) and R213 are listed again at the bottom. R213 stays "TBD" on purpose: it sets the panel LED brightness, chosen at build time with a trimmer to match the preamp. They were in the first BoMs in 2021.
-- R323/R423: 22k, 33k and 39k are alternatives for the shunt feedback. Fit one value; 22k is the default and 33k has also been used (#125, #165).
+- R323/R423: 22k, 33k and 39k are alternatives for the shunt feedback. Fit one value; 22k is the default and 33k has also been used (#125, #165). [Simulated comparison](#r323r423-shunt-feedback-value).
 - `Mouser` sheet: 100r is now 10 and the 500R trimmer is now 3, to match the board.
 
 ## Still to decide
@@ -48,6 +49,26 @@ It should work the same, with no other changes, but nobody has tried it here. Bo
 | Input capacitance | 325 pF | 271 pF | Lower is slightly easier to drive |
 
 They are source followers, so gain hardly depends on the FET. Set the bias again after changing them, and use the same type in all four places. The STU9HN65M2 figures are from the STF9HN65M2 datasheet (the same FET in another package), because ST's own file would not download.
+
+### R323/R423: shunt feedback value
+
+**22k stays as the default.** 33k and 39k stay on the BoM as options, because other builders have used them.
+
+Simulated on 21 December 2026 with the repo's LTspice models, at 400 V B+, 40 mA per valve and an 8 ohm load:
+
+| | 22k | 33k | 39k |
+|---|---|---|---|
+| Gain | 22.2 dB | 21.4 dB | 21.0 dB |
+| Input for 20 W | 1.04 V rms | 1.16 V rms | 1.22 V rms |
+| Output impedance | 5.7 ohm | 4.9 ohm | 4.6 ohm |
+| Distortion at 1 W | 0.20% | 0.20% | 0.20% |
+| Distortion at 10 W | 1.5% | 1.6% | 1.6% |
+| Distortion at 20 W | 2.5% | 2.8% | 3.1% |
+| Power at 3% distortion | 24 W | 21 W | 19.5 W |
+
+A higher value gives more feedback: slightly less gain and lower output impedance, but more distortion near full power. It doesn't affect the bias. Match levels when comparing by ear.
+
+The model leaves out supply sag, transformer saturation and real speaker loads, and uses a stand-in for the source follower FETs. Trust the differences more than the absolute figures. Nothing has been measured.
 
 ## Rating changes, for the rev 3 layout
 
