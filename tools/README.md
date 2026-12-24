@@ -2,7 +2,7 @@
 
 Scripts used while preparing rev 3. Run them from the repo root. They need
 [uv](https://docs.astral.sh/uv/) for the Python ones and [Podman](https://podman.io/) for the ones that use KiCad
-(the `docker.io/kicad/kicad:10.0` image). Nothing here changes the design files; `gerbers.sh`, `ibom.sh` and `orders.py` overwrite their own outputs.
+(the `docker.io/kicad/kicad:10.0` image). Nothing here changes the design files; `gerbers.sh`, `ibom.sh`, `orders.py` and `checklist.py` overwrite their own outputs.
 
 | Script | What it does | Run time |
 |---|---|---|
@@ -17,6 +17,8 @@ Scripts used while preparing rev 3. Run them from the repo root. They need
 | `mouser.py` | Mouser stock and price lookup (read-only search API) | a few s |
 | `digikey.py` | The same for Digikey UK | a few s |
 | `orders.py` | Makes the Mouser and Digikey order lists (`bom/order-*.csv` and two sheets) from the main sheet of `BabyHuey.xlsx` | a few s |
+| `heights.py` | Looks up the height or size of each part in the Digikey order, for `docs/digikey-heights.csv` | under a minute |
+| `checklist.py` | Makes `docs/build-checklist.md` and `.pdf`, after checking its parts against the board | a few s |
 
 ## Examples
 
@@ -46,6 +48,10 @@ python3 tools/digikey.py pn HSE-B20380-040H-ND 2N5551BU
 
 # Remake the order lists after editing the BoM
 uv run --with openpyxl tools/orders.py
+
+# Remake the build checklist (the PDF needs headless Chrome)
+python3 tools/heights.py > docs/digikey-heights.csv
+python3 tools/checklist.py
 ```
 
 ## Notes

@@ -1,0 +1,56 @@
+DigiKey part number,Manufacturer part number,Refs,Height,Size / Dimension,Package / Case,Datasheet
+399-R463I315040H2M-ND,R463I315040H2M,C101,"0.693"" (17.60mm)","0.709"" L x 0.236"" W (18.00mm x 6.00mm)",Radial,https://yageogroup.com/content/datasheet/asset/file/KEM_F3122_R46_X2_310_125C
+399-15749-ND,EST477M100AN5AA,"C201, C202","1.063"" (27.00mm)","0.709"" Dia (18.00mm)","Radial, Can",https://yageogroup.com/content/datasheet/asset/file/KEM_A4010_EST
+1572-1412-ND,228CKS025M,"C203, C204","1.043"" (26.50mm)","0.492"" Dia (12.50mm)","Radial, Can",https://www.cde.com/resources/catalogs/CKR_CKS.pdf
+1189-4270-ND,500LXW47MEFR18X25,"C205, C210, C307, C407","1.063"" (27.00mm)","0.709"" Dia (18.00mm)","Radial, Can",https://www.rubycon.co.jp/wp-content/uploads/catalog-aluminum/LXW.pdf
+P13515-ND,EEU-ED2C470,"C206, C211, C304, C305, C404, C405","0.787"" (20.00mm)","0.394"" Dia (10.00mm)","Radial, Can",https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1258.pdf
+P14411-ND,EEU-FR1E470,"C207, C306, C406","0.492"" (12.50mm)","0.197"" Dia (5.00mm)","Radial, Can",https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf
+493-12102-1-ND,UPS2W100MHD1TN,C208,"1.063"" (27.00mm)","0.630"" Dia (16.00mm)","Radial, Can",https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-ups.pdf
+493-14930-ND,UCS2C100MPD,C209,"0.689"" (17.50mm)","0.394"" Dia (10.00mm)","Radial, Can",https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-ucs.pdf
+10-ECA-2DM100BCT-ND,ECA-2DM100B,C212,"0.531"" (13.50mm)","0.394"" Dia (10.00mm)","Radial, Can",https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/ECA2DM100B
+495-75748-ND,B32653A6224J000,"C302, C303, C402, C403","0.650"" (16.50mm)","1.043"" L x 0.335"" W (26.50mm x 8.50mm)",Radial,https://product.tdk.com/en/system/files/dam/doc/product/capacitor/film/mkp_mfp/data_sheet/20/20/db/fc_2009/mkp_b32651_658.pdf
+SB550A-E3/54GICT-ND,SB550A-E3/54,"D101, D102, D103, D104",,,"DO-201AD, Axial",https://www.vishay.com/docs/88903/sb520a.pdf
+UF4007CT-ND,UF4007,"D201, D202, D203, D204, D205, D206, D207, D208",,,"DO-204AL, DO-41, Axial",https://www.onsemi.com/pdf/datasheet/uf4007-d.pdf
+BZX79C10-ND,BZX79C10,"D209, D210, D303, D304, D403, D404",,,"DO-204AH, DO-35, Axial",https://www.onsemi.com/pdf/datasheet/bzx79c2v4-d.pdf
+732-5013-ND,151033RS03000,"D301, D302, D401, D402",5.55mm,,Radial,https://www.we-online.com/components/products/datasheet/151033RS03000.pdf
+102-4233-ND,HSE-B20254-035H,"HS201, HS202","1.000"" (25.40mm)",,,https://www.cuidevices.com/product/resource/hse-bx-02.pdf
+277-1667-ND,1935161,"J101, J102, J103, J104, J105, J106, J108, J109, J110, J111",,,,//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/909/1935161.pdf
+A135920-ND,282838-6,"J112, J113",,,,https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1-1773458-1_EURO_STYLE_QRG&DocType=Data%20Sheet&DocLang=English&DocFormat=pdf&PartCntxt=282838-6
+FCPF11N60F-ND,FCPF11N60F,Q201,,,TO-220-3 Full Pack,https://www.onsemi.com/pub/Collateral/FCPF11N60F-D.pdf
+FQPF7P20-ND,FQPF7P20,Q202,,,TO-220-3 Full Pack,https://www.onsemi.com/pub/Collateral/FQPF7P20-D.pdf
+2N5551BU-ND,2N5551BU,"Q301, Q302, Q303, Q304, Q306, Q307, Q401, Q402, Q403, Q404, Q406, Q407",,,"TO-226-3, TO-92-3 (TO-226AA)",https://www.onsemi.com/pub/Collateral/2N5551T-D.PDF
+497-16026-5-ND,STU9HN65M2,"Q305, Q308, Q405, Q408",,,"TO-251-3 Short Leads, IPAK, TO-251AA",
+RSC-10RCT-ND,RS00510R00FE73,R101,,"0.312"" Dia x 0.875"" L (7.92mm x 22.23mm)",Axial,https://www.vishay.com/docs/30204/rsns.pdf
+13-MF0207FRE52-100RCT-ND,MF0207FRE52-100R,"R317, R318, R319, R320, R417, R418, R419, R420",,"0.094"" Dia x 0.248"" L (2.40mm x 6.30mm)",Axial,https://yageogroup.com/content/datasheet/asset/file/YAGEO-MF0_DATASHEET
+13-MF0207FTE52-22KCT-ND,MF0207FTE52-22K,"R201, R203, R314, R414",,"0.094"" Dia x 0.248"" L (2.40mm x 6.30mm)",Axial,https://yageogroup.com/content/datasheet/asset/file/YAGEO-MF0_DATASHEET
+PPCQF1.0MCT-ND,HVR2500001004FR500,"R202, R204, R312, R313, R335, R336, R412, R413, R435, R436",,"0.098"" Dia x 0.256"" L (2.50mm x 6.50mm)",Axial,https://www.vishay.com/docs/30260/hvr2537.pdf
+1712-LR1F330KCT-ND,LR1F330K,"R205, R212",,"0.091"" Dia x 0.244"" L (2.30mm x 6.20mm)",Axial,https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1622437&DocType=Customer+Drawing&DocLang=English
+PPCHJ330KCT-ND,HVR3700003303JR500,R210,,"0.157"" Dia x 0.394"" L (4.00mm x 10.00mm)",Axial,https://www.vishay.com/docs/30260/hvr2537.pdf
+56-PR02000202209JR500CT-ND,PR02000202209JR500,R208,,"0.154"" Dia x 0.394"" L (3.90mm x 10.00mm)",Axial,https://www.vishay.com/docs/28729/pr010203.pdf
+56-PR01000101009JR500CT-ND,PR01000101009JR500,R209,,"0.098"" Dia x 0.256"" L (2.50mm x 6.50mm)",Axial,https://www.vishay.com/docs/28729/pr010203.pdf
+13-MF0207FRE52-47KCT-ND,MF0207FRE52-47K,"R211, R305, R405",,"0.094"" Dia x 0.248"" L (2.40mm x 6.30mm)",Axial,https://yageogroup.com/content/datasheet/asset/file/YAGEO-MF0_DATASHEET
+A105963CT-ND,LR1F680R,"R302, R402",,"0.091"" Dia x 0.244"" L (2.30mm x 6.20mm)",Axial,https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1622545&DocType=Customer+Drawing&DocLang=English
+A105945CT-ND,LR1F100K,"R303, R403",,"0.091"" Dia x 0.244"" L (2.30mm x 6.20mm)",Axial,https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1622296&DocType=Customer+Drawing&DocLang=English
+A105960CT-ND,LR1F470R,"R304, R404",,"0.091"" Dia x 0.244"" L (2.30mm x 6.20mm)",Axial,https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1622486&DocType=Customer+Drawing&DocLang=English
+BC1.00KZCT-ND,MBB02070C1001FRP00,"R206, R207, R306, R307, R310, R311, R326, R327, R406, R407, R410, R411, R426, R427",,"0.098"" Dia x 0.256"" L (2.50mm x 6.50mm)",Axial,https://www.vishay.com/docs/28766/mbxsma.pdf
+56-PR02000202203JR500CT-ND,PR02000202203JR500,"R308, R309, R408, R409",,"0.154"" Dia x 0.394"" L (3.90mm x 10.00mm)",Axial,https://www.vishay.com/docs/28729/pr010203.pdf
+1712-LR1F220KCT-ND,LR1F220K,"R315, R316, R415, R416",,"0.091"" Dia x 0.244"" L (2.30mm x 6.20mm)",Axial,https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1622385&DocType=Customer+Drawing&DocLang=English
+1712-LR1F390RCT-ND,LR1F390R,"R321, R322, R421, R422",,"0.091"" Dia x 0.244"" L (2.30mm x 6.20mm)",Axial,https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1622454&DocType=Customer+Drawing&DocLang=English
+A138293CT-ND,RR02J22KTB,"R323, R423",,"0.138"" Dia x 0.354"" L (3.50mm x 9.00mm)",Axial,https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=3-1773449-2&DocType=Data%20Sheet&DocLang=English&DocFormat=pdf&PartCntxt=1-1879353-8
+56-PR02000204702JR500CT-ND,PR02000204702JR500,"R324, R325, R424, R425",,"0.154"" Dia x 0.394"" L (3.90mm x 10.00mm)",Axial,https://www.vishay.com/docs/28729/pr010203.pdf
+A105948CT-ND,LR1F10R,"R328, R329, R428, R429",,"0.091"" Dia x 0.244"" L (2.30mm x 6.20mm)",Axial,https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1622302&DocType=Customer+Drawing&DocLang=English
+56-PR02000201001JR500CT-ND,PR02000201001JR500,"R330, R331, R430, R431",,"0.154"" Dia x 0.394"" L (3.90mm x 10.00mm)",Axial,https://www.vishay.com/docs/28729/pr010203.pdf
+A121514CT-ND,LR1F270R,"R332, R333, R432, R433",,"0.091"" Dia x 0.244"" L (2.30mm x 6.20mm)",Axial,https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1773241&DocType=DS&DocLang=English
+541-G00310R00FE7080CT-ND,G00310R00FE7080,"R334, R434",,"0.094"" Dia x 0.406"" L (2.39mm x 10.31mm)",Axial,https://www.vishay.com/doc?60001
+3339P-503LF-ND,3339P-1-503LF,"RV202, RV303, RV304, RV403, RV404",,"Round - 0.300"" Dia (7.62mm)",,https://www.bourns.com/docs/Product-Datasheets/3339.pdf
+3339P-501LF-ND,3339P-1-501LF,"RV201, RV302, RV402",,"Round - 0.300"" Dia (7.62mm)",,https://www.bourns.com/docs/Product-Datasheets/3339.pdf
+3339P-102LF-ND,3339P-1-102LF,"RV301, RV401",,"Round - 0.300"" Dia (7.62mm)",,https://www.bourns.com/docs/Product-Datasheets/3339.pdf
+KC014L-ND,CL-140,TH201,,,,https://www.amphenol-sensors.com/hubfs/Documents/AAS-920-325D-Thermometrics-NTC-Inrush-031814-web.pdf?option=com_edocman&task=document.download&id=90
+36-5006-ND,5006,"TP301, TP302, TP303, TP304, TP305, TP401, TP402, TP403, TP404, TP405",,"0.125"" Dia x 0.220"" L (3.18mm x 5.59mm)",,https://www.keyelco.com/userAssets/file/K75p62.pdf
+501-1316-ND,6883,Speaker jack,,,,//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8932/Banana-Plugs-and-Jacks-Datasheet.pdf
+6473-NYS367-2-ND,NYS367-2,phono socket red,,,,//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8945/nys367.pdf
+6473-NYS367-0-ND,NYS367-0,phono socket black,,,,//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8945/nys367.pdf
+486-1084-ND,4304.609,IEC inlet with switch,,,,https://www.schurter.com/en/datasheet/typ_6765.pdf
+36-745-ND,745,Gromits,,,,https://www.keyelco.com/userAssets/file/K75p137.pdf
+HSE-B20380-040H-ND,HSE-B20380-040H,HS201 first choice: 38 mm heatsink,"1.496"" (38.00mm)",,,https://www.cuidevices.com/product/resource/hse-b20x.pdf
+F4945-ND,0477.500MXEP,"F101: HT fuse, T500mA, wire-ended",,"0.236"" Dia x 0.886"" L (6.00mm x 22.50mm)",5mm x 20mm (Axial),https://www.littelfuse.com/assetdocs/fuse-477-datasheet?assetguid=624AC410-146D-47DC-9971-CDAAA78F2C78
